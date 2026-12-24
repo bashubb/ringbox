@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fr" class="no-js" data-store="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ringbox : des alarmes qui vous ressemblent, pour iPhone</title>
+<meta name="description" content="Ringbox transforme votre voix, un son préféré ou le meilleur passage d’une chanson en vraie alarme iPhone qui sonne même en mode silencieux et en Concentration. Enregistrez un rappel et lancez un minuteur en trois touches. Bientôt disponible.">
+<link rel="canonical" href="https://bashubb.com/ringbox/fr/">
+<!--i18n-head-->
+<link rel="alternate" hreflang="en" href="https://bashubb.com/ringbox/">
+<link rel="alternate" hreflang="de" href="https://bashubb.com/ringbox/de/">
+<link rel="alternate" hreflang="es" href="https://bashubb.com/ringbox/es/">
+<link rel="alternate" hreflang="fr" href="https://bashubb.com/ringbox/fr/">
+<link rel="alternate" hreflang="it" href="https://bashubb.com/ringbox/it/">
+<link rel="alternate" hreflang="ja" href="https://bashubb.com/ringbox/ja/">
+<link rel="alternate" hreflang="ko" href="https://bashubb.com/ringbox/ko/">
+<link rel="alternate" hreflang="pl" href="https://bashubb.com/ringbox/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://bashubb.com/ringbox/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://bashubb.com/ringbox/">
+<!--/i18n-head-->
+<meta name="theme-color" content="#f4f2ed">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ringbox">
+<meta property="og:title" content="Ringbox : votre alarme n’a pas à sonner comme toutes les autres">
+<meta property="og:description" content="Enregistrez une voix, un son ou une chanson et faites-en votre alarme. Bientôt sur iPhone.">
+<meta property="og:url" content="https://bashubb.com/ringbox/fr/">
+<meta property="og:image" content="https://bashubb.com/ringbox/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ringbox : fini les bips. Des alarmes personnelles pour iPhone qui sonnent avec votre voix, une chanson ou votre chien.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bashubb.com/ringbox/assets/social-preview.jpg">
+<meta name="twitter:image:alt" content="Ringbox : fini les bips. Des alarmes personnelles pour iPhone qui sonnent avec votre voix, une chanson ou votre chien.">
+<link rel="icon" href="../assets/fav/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/fav/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="../assets/fav/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/fav/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/landing.css?v=56">
+<link rel="stylesheet" href="../assets/ringbox.css?v=50">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ringbox",
+  "url": "https://bashubb.com/ringbox/fr/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "iOS 26.1 or later",
+  "image": "https://bashubb.com/ringbox/assets/icon-512.png",
+  "description": "Une app d’alarmes pour iPhone qui transforme votre voix, un son préféré ou un court passage d’une chanson en alarme personnelle fiable.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "bashubb",
+    "url": "https://bashubb.com/"
+  },
+  "inLanguage": "fr"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mon alarme sonnera-t-elle en mode silencieux ou en Concentration ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Ringbox programme de vraies alarmes système avec AlarmKit d’Apple, qui sonnent sur l’écran verrouillé et en mode silencieux et en Concentration, comme l’app Horloge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle peut être la durée d’un son ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous pouvez enregistrer ou importer jusqu’à 1:30 et en garder jusqu’à 29 secondes comme son d’alarme, le maximum qu’iOS autorise pour une alarme."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je utiliser une chanson ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Importez un fichier audio présent dans Fichiers et gardez le meilleur passage. Les chansons protégées des services de streaming ne peuvent pas être importées."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je tester une alarme ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Pendant la configuration, Ringbox programme une alarme de test environ deux minutes plus tard pour que vous entendiez exactement comment elle sonne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si je supprime un son utilisé par une alarme ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ringbox demande d’abord. Les alarmes qui l’utilisaient passent au son système et sonnent donc toujours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes enregistrements quittent-ils mon iPhone ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Vos sons sont stockés sur votre iPhone et ne sont jamais envoyés. Il n’y a pas de compte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels iPhone Ringbox prend-il en charge ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tout iPhone sous iOS 26.1 ou plus récent, la version qui a apporté AlarmKit."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-alarm" viewBox="0 0 256 256" fill="currentColor"><path d="M128,36A100,100,0,1,0,228,136,100.11,100.11,0,0,0,128,36Zm0,176a76,76,0,1,1,76-76A76.08,76.08,0,0,1,128,212ZM32.49,72.49a12,12,0,1,1-17-17l32-32a12,12,0,1,1,17,17Zm208,0a12,12,0,0,1-17,0l-32-32a12,12,0,1,1,17-17l32,32A12,12,0,0,1,240.49,72.49ZM176,124a12,12,0,0,1,0,24H128a12,12,0,0,1-12-12V88a12,12,0,0,1,24,0v36Z"/></symbol><symbol id="i-apple-logo" viewBox="0 0 256 256" fill="currentColor"><path d="M227,168a12,12,0,0,0-4.21-5.09C207.25,152.22,204,133.68,204,120c0-16.17,12.68-30.6,20.25-37.76a12,12,0,0,0,0-17.43C210.89,52.17,188.81,44,168,44a76.29,76.29,0,0,0-40,11.37,75.59,75.59,0,0,0-93.58,11A78.64,78.64,0,0,0,12,123.51,131,131,0,0,0,53.43,216,43.81,43.81,0,0,0,83.6,228h87.69a43.87,43.87,0,0,0,32.05-13.85,127.63,127.63,0,0,0,18.4-25.39c1.57-2.88,3-5.71,4.14-8.41C227.47,176.67,229.12,172.87,227,168Zm-41.23,29.82A19.78,19.78,0,0,1,171.29,204H83.6a19.85,19.85,0,0,1-13.7-5.42A107.18,107.18,0,0,1,36,122.88,54.49,54.49,0,0,1,51.5,83.28,50.86,50.86,0,0,1,88,68h.72A51.5,51.5,0,0,1,120.48,79.4a12,12,0,0,0,15,0A51.41,51.41,0,0,1,168,68a67.24,67.24,0,0,1,29.88,7.4C186.26,89.66,180,105.13,180,120c0,23.33,7.47,42.89,21.25,56.19A103.3,103.3,0,0,1,185.76,197.81ZM128.75,13A43.83,43.83,0,0,1,142.17,1.51a12,12,0,0,1,11.64,21,19.84,19.84,0,0,0-6.11,5.24A12,12,0,0,1,128.75,13Z"/></symbol><symbol id="i-bell-ringing" viewBox="0 0 256 256" fill="currentColor"><path d="M225.81,74.65A11.86,11.86,0,0,1,220.3,76a12,12,0,0,1-10.67-6.47,90.1,90.1,0,0,0-32-35.38,12,12,0,1,1,12.8-20.29,115.25,115.25,0,0,1,40.54,44.62A12,12,0,0,1,225.81,74.65ZM46.37,69.53a90.1,90.1,0,0,1,32-35.38A12,12,0,1,0,65.6,13.86,115.25,115.25,0,0,0,25.06,58.48a12,12,0,0,0,5.13,16.17A11.86,11.86,0,0,0,35.7,76,12,12,0,0,0,46.37,69.53Zm173.51,98.35A20,20,0,0,1,204,200H171.81a44,44,0,0,1-87.62,0H52a20,20,0,0,1-15.91-32.12c7.17-9.33,15.73-26.62,15.88-55.94A76,76,0,0,1,204,112C204.15,141.26,212.71,158.55,219.88,167.88ZM147.6,200H108.4a20,20,0,0,0,39.2,0Zm48.74-24c-8.16-13-16.19-33.57-16.34-63.94A52,52,0,1,0,76,112c-.15,30.42-8.18,51-16.34,64Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-infinity" viewBox="0 0 256 256" fill="currentColor"><path d="M252,128a60,60,0,0,1-102.43,42.43l-.49-.53L89.22,102.31a36,36,0,1,0,0,51.38l3.08-3.48a12,12,0,1,1,18,15.91l-3.35,3.78-.49.53a60,60,0,1,1,0-84.86l.49.53,59.86,67.59a36,36,0,1,0,0-51.38l-3.08,3.48a12,12,0,1,1-18-15.91l3.35-3.78.49-.53A60,60,0,0,1,252,128Z"/></symbol><symbol id="i-lock-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M208,76H180V56A52,52,0,0,0,76,56V76H48A20,20,0,0,0,28,96V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V96A20,20,0,0,0,208,76ZM100,56a28,28,0,0,1,56,0V76H100ZM204,204H52V100H204Z"/></symbol><symbol id="i-microphone" viewBox="0 0 256 256" fill="currentColor"><path d="M128,180a52.06,52.06,0,0,0,52-52V64A52,52,0,0,0,76,64v64A52.06,52.06,0,0,0,128,180ZM100,64a28,28,0,0,1,56,0v64a28,28,0,0,1-56,0Zm40,155.22V240a12,12,0,0,1-24,0V219.22A92.14,92.14,0,0,1,36,128a12,12,0,0,1,24,0,68,68,0,0,0,136,0,12,12,0,0,1,24,0A92.14,92.14,0,0,1,140,219.22Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256" fill="currentColor"><path d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-speaker-high" viewBox="0 0 256 256" fill="currentColor"><path d="M157.27,21.22a12,12,0,0,0-12.64,1.31L75.88,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V32A12,12,0,0,0,157.27,21.22ZM36,100H68v56H36Zm104,99.46L92,162.13V93.87l48-37.33ZM212,128a44,44,0,0,1-11,29.11,12,12,0,1,1-18-15.88,20,20,0,0,0,0-26.43,12,12,0,0,1,18-15.86A43.94,43.94,0,0,1,212,128Zm40,0a83.87,83.87,0,0,1-21.39,56,12,12,0,0,1-17.89-16,60,60,0,0,0,0-80,12,12,0,1,1,17.88-16A83.87,83.87,0,0,1,252,128Z"/></symbol><symbol id="i-timer" viewBox="0 0 256 256" fill="currentColor"><path d="M128,44a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,44Zm0,168a72,72,0,1,1,72-72A72.08,72.08,0,0,1,128,212ZM164.49,99.51a12,12,0,0,1,0,17l-28,28a12,12,0,0,1-17-17l28-28A12,12,0,0,1,164.49,99.51ZM92,16A12,12,0,0,1,104,4h48a12,12,0,0,1,0,24H104A12,12,0,0,1,92,16Z"/></symbol></svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+
+<nav class="island" aria-label="Navigation principale">
+  <a class="brand" href="./"><img src="../assets/icon-128.png" alt="" width="28" height="28">Ringbox</a>
+  <div class="links">
+    <a href="#two">Alarme et minuteur</a>
+    <a href="#ideas">Idées</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="#pricing">Tarifs</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <span class="btn sm cta when-soon" aria-disabled="true">Bientôt disponible</span>
+  <a class="btn sm cta when-live" data-store-link>Télécharger</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</nav>
+<div class="menu" id="menu">
+  <a href="#two">Alarme et minuteur</a>
+  <a href="#ideas">Idées</a>
+  <a href="#how">Comment ça marche</a>
+  <a href="#pricing">Tarifs</a>
+  <a href="#faq">FAQ</a>
+  <a href="support/">Assistance</a>
+</div>
+
+<main id="main">
+<section class="m-only film-intro" data-film-intro aria-label="Ringbox en 18 secondes : des alarmes qui sonnent avec votre voix, votre chien, une chanson ou la machine à café">
+  <video muted playsinline preload="auto" data-tall="../assets/media/ringbox-film-tall.mp4" data-tall-poster="../assets/media/ringbox-film-tall-poster.jpg" data-wide="../assets/media/ringbox-film-wide.mp4" data-wide-poster="../assets/media/ringbox-film-wide-poster.jpg" aria-label="Film d’animation : toutes les alarmes sonnent pareil ; Ringbox sonne avec votre voix, votre chien, votre chanson préférée coupée à 29 secondes ou la machine à café ; de vraies alarmes même en mode silencieux ; un minuteur rapide que l’on règle en disant à quoi il sert"></video>
+  <button class="film-intro-skip" type="button">Passer</button>
+  <div class="film-intro-ui" aria-hidden="true"><span class="film-intro-hint">Balayez fermement vers le haut pour passer</span></div>
+</section>
+
+
+<section class="d-only film-sec" aria-labelledby="film-title">
+  <h2 class="sr" id="film-title">Ringbox : votre alarme n’a pas à sonner comme toutes les autres</h2>
+  <figure class="film-card">
+    <video id="rb-film" muted loop playsinline preload="auto" poster="../assets/media/ringbox-film-wide-poster.jpg" aria-label="Film d’animation : toutes les alarmes sonnent pareil ; Ringbox sonne avec votre voix, votre chien, votre chanson préférée coupée à 29 secondes ou la machine à café ; de vraies alarmes même en mode silencieux ; un minuteur rapide que l’on règle en disant à quoi il sert">
+      <source src="../assets/media/ringbox-film-wide.mp4" type="video/mp4">
+    </video>
+  </figure>
+</section>
+
+<section class="hero m-only" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="reveal m-fit">
+      <span class="eyebrow">Des alarmes personnelles pour iPhone</span>
+      <h1 class="hero-title" id="hero-title">Votre alarme n’a pas à sonner<br>comme toutes les autres.</h1>
+      <p class="lead">Des alarmes qui sonnent avec votre voix, une chanson ou n’importe quel son que vous aimez. Et un minuteur rapide que vous réglez en disant simplement à quoi il sert, pour qu’il sonne avec vos propres mots.</p>
+      <div class="cta-row">
+        <span class="btn when-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#i-apple-logo"/></svg>Bientôt sur l’App Store</span>
+        <a class="store-badge when-live" data-store-link><img src="../assets/app-store-badge.svg" alt="Télécharger dans l’App Store" width="156" height="52"></a>
+      </div>
+      <ul class="proof" aria-label="Points forts">
+        <li><svg aria-hidden="true"><use href="#i-bell-ringing"/></svg>Sonne en mode silencieux et en Concentration</li>
+        <li><svg aria-hidden="true"><use href="#i-infinity"/></svg>Alarmes illimitées, gratuites</li>
+        <li><svg aria-hidden="true"><use href="#i-lock-simple"/></svg>Les sons restent sur votre iPhone</li>
+      </ul>
+    </div>
+    <div class="ring-card reveal d1" role="img" aria-label="Une alarme qui sonne à 7:00 avec une voix enregistrée">
+      <span class="label"><span class="dot"></span>Enregistré par vous · 0:04</span>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="time"><svg aria-hidden="true"><use href="#i-bell-ringing"/></svg>7:00</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="two" aria-labelledby="two-title">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Deux choses en une</span>
+      <h2 class="title" id="two-title">Une alarme pour les choses importantes.<br>Un minuteur parlant pour les petites.</h2>
+    </div>
+    <div class="ways">
+      <article class="way reveal" style="--c:var(--sun)">
+        <div class="way-head">
+          <span class="way-ic"><svg aria-hidden="true"><use href="#i-alarm"/></svg></span>
+          <div><h3>Alarmes</h3><span class="way-time">De vraies alarmes système</span></div>
+        </div>
+        <ol class="way-steps">
+          <li><span>1</span>Choisissez votre voix, une chanson ou n’importe quel son</li>
+          <li><span>2</span>Réglez l’heure, les jours et le report</li>
+          <li><span>3</span>Créez autant d’alarmes que vous voulez, gratuitement</li>
+        </ol>
+        <p class="way-best"><b>Idéal pour</b> les matins, les médicaments, tout ce que vous ne devez pas rater.</p>
+        <div class="way-phone"><div class="iphone" data-finish="pro-orange"><img class="front" src="../assets/media/iphone-f4-editor-new.webp" alt="Écran Nouvelle alarme : un grand sélecteur d’heure jaune 07:00, le nom et le son de l’alarme" width="780" height="1608" loading="lazy"></div></div>
+      </article>
+      <article class="way reveal" style="--c:var(--coral)">
+        <div class="way-head">
+          <span class="way-ic"><svg aria-hidden="true"><use href="#i-microphone"/></svg></span>
+          <div><h3>Minuteur express</h3><span class="way-time">Réglé en 3 secondes</span></div>
+        </div>
+        <ol class="way-steps">
+          <li><span>1</span>Touchez Minuteur express, depuis l’app, un widget ou le Centre de contrôle</li>
+          <li><span>2</span>Dites à quoi il sert : « Sors la pizza du four. »</li>
+          <li><span>3</span>Choisissez les minutes. C’est tout</li>
+          <li><span><svg><use href="#i-speaker-high"/></svg></span>Quand le temps est écoulé, vous entendez vos propres mots</li>
+        </ol>
+        <p class="way-best"><b>Idéal pour</b> le four, l’horodateur, la lessive.</p>
+        <div class="way-phone"><div class="iphone" data-finish="pro-orange"><img class="front" src="../assets/media/iphone-f6-quick-record.webp" alt="Écran Minuteur express : dites ce qu’il doit vous rappeler, enregistrement 0:06,6" width="780" height="1608" loading="lazy"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="scene drum-scene d-only" id="ideas" data-scene="drum" aria-labelledby="ideas-title">
+  <div class="scene-pin">
+    <div class="wrap drum-grid">
+      <div>
+        <span class="eyebrow">Pas seulement pour les matins</span>
+        <h2 class="title" id="ideas-title">Qu’est-ce qui doit attirer votre attention ?</h2>
+        <p class="lead">Une voix, un moment, un rappel à ne pas manquer. Pour se réveiller, prendre ses médicaments, cuisiner, sortir de chez soi ou tout ce qu’il y a entre les deux.</p>
+        <span class="drum-caption"><svg aria-hidden="true"><use href="#i-microphone"/></svg><span id="drum-caption">Machine à café · 0:18</span></span>
+      </div>
+      <div class="drum-view" role="img" aria-label="Une roue d’alarmes avec leurs propres sons : machine à café à 6:30, un message de réveil enregistré à 7:00, médicament à 8:15, le chien à 12:40, sortie d’école à 15:00, le gâteau à 17:30, un appel à 19:00 et détente à 22:30">
+        <div class="drum" id="drum"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-only m-sec ideas-m" id="ideas-m" aria-labelledby="ideas-m-title">
+  <div class="wrap">
+    <span class="eyebrow">Pas seulement pour les matins</span>
+    <h2 class="title" id="ideas-m-title">Qu’est-ce qui doit attirer votre attention ?</h2>
+    <p class="lead">Une voix, un moment, un rappel à ne pas manquer. Pour se réveiller, prendre ses médicaments, cuisiner, sortir de chez soi ou tout ce qu’il y a entre les deux.</p>
+  </div>
+  <div class="m-marquee" role="img" aria-label="Des alarmes avec leurs propres sons : machine à café à 6:30, un message de réveil enregistré à 7:00, médicament à 8:15, le chien à 12:40, sortie d’école à 15:00, le gâteau à 17:30, un appel à 19:00 et détente à 22:30"><div id="alarm-row"></div></div>
+</section>
+
+<section class="tagline-band" aria-label="Ringbox en une ligne">
+  <div class="wrap">
+    <p class="tagline" data-tagline><span class="hl">Fini les bips.</span><br>Réveillez-vous avec votre propre voix, votre chanson préférée ou votre chien.</p>
+  </div>
+</section>
+
+<section class="scene prism-scene d-only" id="how" data-scene="prism" aria-labelledby="how-title">
+  <div class="scene-pin">
+    <div class="wrap prism-grid">
+      <div class="psteps">
+        <div class="pstep on">
+          <span class="num">1</span>
+          <h2 class="title" id="how-title">Enregistrez ou importez.</h2>
+          <p class="lead">Dites quelque chose que vous aimeriez vraiment entendre, ou importez un son ou une chanson depuis Fichiers. Jusqu’à 1:30 de matière.</p>
+        </div>
+        <div class="pstep">
+          <span class="num">2</span>
+          <h2 class="title">Gardez le meilleur passage.</h2>
+          <p class="lead">Faites glisser les bords autour du moment qui compte. Jusqu’à 29 secondes, avec des fondus et un gain de volume si vous le souhaitez.</p>
+        </div>
+        <div class="pstep">
+          <span class="num">3</span>
+          <h2 class="title">Écoutez-la sonner pour de vrai.</h2>
+          <p class="lead">Ringbox programme une alarme de test dans deux minutes pour que vous entendiez exactement ce que sera votre matin.</p>
+        </div>
+      </div>
+      <div class="prism-view">
+        <div class="iphone spin" id="spin" data-finish="pro-orange"><img class="front" id="spin-front" src="../assets/media/iphone-f5-recording.webp" alt="Ringbox sur iPhone : enregistrer un son, couper le meilleur passage, puis l’alarme est réglée" width="780" height="1608"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-only m-sec how-m" id="how-m" aria-labelledby="how-m-title">
+  <div class="how-m-grid">
+    <div class="m-vis"><div class="iphone" id="m-spin" data-finish="pro-orange"><img class="front" id="m-spin-front" src="../assets/media/iphone-f5-recording.webp" alt="Ringbox sur iPhone : enregistrer un son, couper le meilleur passage, puis l’alarme est réglée" width="780" height="1608"></div></div>
+    <div class="m-car" data-carousel="5000">
+      <div class="m-track">
+      <div class="m-txt"><span class="num">1</span><h2 class="title" id="how-m-title">Enregistrez ou importez.</h2><p class="lead">Dites quelque chose que vous aimeriez vraiment entendre, ou importez un son ou une chanson depuis Fichiers. Jusqu’à 1:30 de matière.</p></div>
+      <div class="m-txt"><span class="num">2</span><h2 class="title">Gardez le meilleur passage.</h2><p class="lead">Faites glisser les bords autour du moment qui compte. Jusqu’à 29 secondes, avec des fondus et un gain de volume si vous le souhaitez.</p></div>
+      <div class="m-txt"><span class="num">3</span><h2 class="title">Écoutez-la sonner pour de vrai.</h2><p class="lead">Ringbox programme une alarme de test dans deux minutes pour que vous entendiez exactement ce que sera votre matin.</p></div>
+      </div>
+      <div class="m-dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="background:var(--bg-2)" aria-labelledby="rings-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Sonne quand ça compte</span>
+      <h2 class="title" id="rings-title">Une vraie alarme système.<br>Pas une notification.</h2>
+      <p class="lead">Ringbox programme les alarmes et les minuteurs avec AlarmKit d’Apple, donc ils sonnent comme l’app Horloge : sur l’écran verrouillé, dans la Dynamic Island et en mode silencieux et en Concentration.</p>
+      <div class="chips">
+        <span style="--c:var(--sun)"><svg aria-hidden="true"><use href="#i-bell-ringing"/></svg>Mode Silencieux</span>
+        <span style="--c:var(--lilac)"><svg aria-hidden="true"><use href="#i-moon"/></svg>Concentration</span>
+        <span style="--c:var(--sky)"><svg aria-hidden="true"><use href="#i-lock-simple"/></svg>Écran verrouillé</span>
+        <span style="--c:var(--lime)"><svg aria-hidden="true"><use href="#i-timer"/></svg>Live Activity</span>
+      </div>
+    </div>
+    <div class="lock reveal d1" role="img" aria-label="Une alarme qui sonne à 7:00 sur l’écran verrouillé avec les boutons Rappel et Arrêter">
+      <div class="top"><span class="app"><svg aria-hidden="true"><use href="#i-alarm"/></svg></span>Ringbox · Alarme</div>
+      <div><div class="clock">7:00</div><div class="what">Machine à café ☕</div></div>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="btns"><span class="snooze">Rappel</span><span class="stop">Arrêter</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap center">
+    <div class="reveal">
+      <span class="eyebrow">Gratuit et Plus</span>
+      <h2 class="title" id="pricing-title">Commencez gratuitement. Passez à Plus quand<br>un seul son ne suffit plus.</h2>
+      <p class="lead">Les alarmes restent gratuites et illimitées, toujours.</p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3 class="price">Gratuit</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Alarmes et minuteurs illimités</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Un son personnalisé, dans toutes les alarmes que vous voulez</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Enregistrer et régler avec votre dernier minuteur</li>
+        </ul>
+      </article>
+      <article class="plan plus reveal d1">
+        <h3 class="price">Ringbox Plus</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sons personnalisés illimités</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Widgets de l’écran d’accueil et de l’écran verrouillé, Centre de contrôle</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Trois minuteurs récents, avec leurs sons</li>
+        </ul>
+        <p class="note">Payez chaque année ou une seule fois, au choix. Vous verrez le prix pour votre pays dans l’app.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="faq" style="background:var(--bg-2)" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="title" id="faq-title">Avant votre première alarme</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Mon alarme sonnera-t-elle en mode silencieux ou en Concentration ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Oui. Ringbox programme de vraies alarmes système avec AlarmKit d’Apple, qui sonnent sur l’écran verrouillé et en mode silencieux et en Concentration, comme l’app Horloge.</div></details>
+      <details><summary>Quelle peut être la durée d’un son ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Vous pouvez enregistrer ou importer jusqu’à 1:30 et en garder jusqu’à 29 secondes comme son d’alarme, le maximum qu’iOS autorise pour une alarme.</div></details>
+      <details><summary>Puis-je utiliser une chanson ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Oui. Importez un fichier audio présent dans Fichiers et gardez le meilleur passage. Les chansons protégées des services de streaming ne peuvent pas être importées.</div></details>
+      <details><summary>Puis-je tester une alarme ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Oui. Pendant la configuration, Ringbox programme une alarme de test environ deux minutes plus tard pour que vous entendiez exactement comment elle sonne.</div></details>
+      <details><summary>Que se passe-t-il si je supprime un son utilisé par une alarme ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Ringbox demande d’abord. Les alarmes qui l’utilisaient passent au son système et sonnent donc toujours.</div></details>
+      <details><summary>Mes enregistrements quittent-ils mon iPhone ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Non. Vos sons sont stockés sur votre iPhone et ne sont jamais envoyés. Il n’y a pas de compte.</div></details>
+      <details><summary>Quels iPhone Ringbox prend-il en charge ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div>Tout iPhone sous iOS 26.1 ou plus récent, la version qui a apporté AlarmKit.</div></details>
+    </div>
+    <p class="center small" style="margin-top:var(--s-400)">Autre chose ? <a href="support/">Aller à l’assistance</a></p>
+  </div>
+</section>
+
+<section class="pad" aria-labelledby="final-title">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 class="hero-title" id="final-title">Faites de votre prochaine alarme<br>une alarme qui donne envie de se lever.</h2>
+      <p class="lead">Ringbox arrive bientôt sur iPhone.</p>
+      <div class="cta-row">
+        <span class="btn when-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#i-apple-logo"/></svg>Bientôt sur l’App Store</span>
+        <a class="store-badge when-live" data-store-link><img src="../assets/app-store-badge-white.svg" alt="Télécharger dans l’App Store" width="156" height="52"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon-128.png" alt="" width="24" height="24">Ringbox</a>
+    <nav aria-label="Pied de page">
+      <a href="privacy/">Politique de confidentialité</a>
+      <a href="support/">Assistance</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d’utilisation</a>
+      <a href="https://bashubb.com/">Plus d’apps par bashubb</a>
+    </nav>
+    <span>© 2026 bashubb</span>
+    <!--i18n-langs-->
+    <nav class="langs"><a lang="en" hreflang="en" href="../">English</a><a lang="de" hreflang="de" href="../de/">Deutsch</a><a lang="es" hreflang="es" href="../es/">Español</a><a lang="fr" hreflang="fr" href="./" aria-current="true">Français</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ja" hreflang="ja" href="../ja/">日本語</a><a lang="ko" hreflang="ko" href="../ko/">한국어</a><a lang="pl" hreflang="pl" href="../pl/">Polski</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português (Brasil)</a></nav>
+    <!--/i18n-langs-->
+  </div>
+</footer>
+
+<script src="../assets/landing.js?v=54"></script>
+<script>
+(() => {
+  const L = window.Landing;
+  const reduce = L.reduceMotion();
+
+  // Desktop film: plays while on screen, loops
+  const rbf = document.getElementById("rb-film");
+  if (!L.phone && rbf && !reduce) {
+    rbf.muted = true;
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) rbf.play().catch(() => {}); else rbf.pause(); }), { threshold: 0.4 }).observe(rbf);
+  }
+
+  // Waveforms
+  const fill = (el, n, seed) => {
+    let x = seed;
+    for (let i = 0; i < n; i++) {
+      x = (x * 9301 + 49297) % 233280;
+      const h = 18 + (x / 233280) * 82 * Math.sin((i / n) * Math.PI) + 6;
+      const b = document.createElement("i");
+      b.style.setProperty("--h", Math.min(100, h).toFixed(0) + "%");
+      b.style.setProperty("--d", (-(i % 7) * 0.21).toFixed(2) + "s");
+      el.append(b);
+    }
+  };
+  fill(document.querySelector(".ring-card .wave"), 26, 7);
+  fill(document.querySelector(".lock .wave"), 32, 3);
+
+  // Drum of alarms
+  const alarms = [
+    ["6:30", "Machine à café ☕", "0:18", "sun"],
+    ["7:00", "“Debout, c’est vendredi”", "0:04", "sky"],
+    ["8:15", "Prendre mes médicaments 💊", "0:03", "lime"],
+    ["12:40", "Ouaf 🐕", "0:02", "coral"],
+    ["15:00", "Chercher Léo", "0:05", "lilac"],
+    ["17:30", "Sortir le gâteau 🎂", "0:03", "sun"],
+    ["19:00", "Appeler maman", "0:04", "sky"],
+    ["22:30", "Se détendre 🌙", "0:15", "lime"],
+  ];
+  const drum = document.getElementById("drum");
+  const caption = document.getElementById("drum-caption");
+  const N = alarms.length, step = 26;
+  const cards = alarms.map(([t, n, d, c], i) => {
+    const el = document.createElement("div");
+    el.className = "alarm";
+    el.style.setProperty("--c", `var(--${c})`);
+    const bars = Array.from({ length: 9 }, (_, k) => `<i style="height:${30 + ((k * 37 + i * 11) % 70)}%"></i>`).join("");
+    el.innerHTML = `<span class="t">${t}</span><span><span class="n">${n}</span><span class="m"><span class="bars">${bars}</span>${d}</span></span><span class="play"><svg><use href="#i-play"/></svg></span>`;
+    drum.append(el);
+    return el;
+  });
+  // phones: the same alarms drift by in a row
+  const row = document.getElementById("alarm-row");
+  if (L.phone) [0, 1].forEach((copy) => cards.forEach((c) => { const k = c.cloneNode(true); if (copy) k.setAttribute("aria-hidden", "true"); row.append(k); }));
+  const radius = () => (drum.offsetHeight + 14) / (2 * Math.tan((step / 2) * Math.PI / 180));
+  L.scene("drum", (p) => {
+    const R = radius();
+    const pos = reduce ? Math.round(p * (N - 1)) : p * (N - 1);
+    drum.style.transform = `translateZ(${-R}px) rotateX(${pos * step}deg)`;
+    const front = Math.round(pos);
+    cards.forEach((c, i) => {
+      c.style.transform = `rotateX(${-i * step}deg) translateZ(${R}px)`;
+      const d = Math.abs(i - pos);
+      c.style.opacity = Math.max(0, 1 - d * 0.24).toFixed(3);
+      c.style.visibility = d > 3.6 ? "hidden" : "";
+      c.classList.toggle("front", i === front);
+    });
+    const [, n, d] = alarms[front];
+    const text = `${n.replace(/[“”]/g, "")} · ${d}`;
+    if (caption.textContent !== text) caption.textContent = text;
+  });
+
+  // Phones: the same iPhone spins a full turn each time the steps carousel moves on; the screen changes while its back faces you
+  const mSpin = document.getElementById("m-spin"), mFront = document.getElementById("m-spin-front");
+  const mCar = document.querySelector(".how-m .m-car");
+  if (L.phone && mSpin && mCar) {
+    const shots = ["../assets/media/iphone-f5-recording.webp", "../assets/media/iphone-f5-trim.webp", "../assets/media/iphone-f7-done.webp"];
+    shots.forEach((src) => { const i = new Image(); i.src = src; });
+    let angle = 0, raf = 0;
+    mCar.addEventListener("slide", (e) => {
+      const next = shots[e.detail];
+      if (reduce || mFront.src.endsWith(next)) { mFront.src = next; return; }
+      cancelAnimationFrame(raf);
+      const from = angle, to = Math.ceil((angle + 1) / 360) * 360, t0 = performance.now();
+      let swapped = false;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 1100), ease = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        angle = from + (to - from) * ease;
+        mSpin.style.transform = `rotateY(${angle.toFixed(2)}deg)`;
+        L.phoneSide(mSpin, angle);
+        if (!swapped && Math.cos((angle * Math.PI) / 180) < 0) { swapped = true; mFront.src = next; }
+        if (k < 1) raf = requestAnimationFrame(step); else { angle = to % 360; mSpin.style.transform = ""; L.phoneSide(mSpin, 0); }
+      };
+      raf = requestAnimationFrame(step);
+    });
+  }
+
+  // One real iPhone that spins a full turn between steps; the screen changes while its back faces you
+  const spin = document.getElementById("spin");
+  const front = document.getElementById("spin-front");
+  const screens = ["../assets/media/iphone-f5-recording.webp", "../assets/media/iphone-f5-trim.webp", "../assets/media/iphone-f7-done.webp"];
+  screens.forEach((src) => { const i = new Image(); i.src = src; });
+  const psteps = [...document.querySelectorAll(".pstep")];
+  L.scene("prism", (p) => {
+    const s = Math.min(1.999, p * 2.4);
+    const base = Math.floor(s), frac = s - base;
+    const turn = reduce ? (frac > 0.5 ? 1 : 0) : L.ease(L.range(frac, 0.5, 0.95));
+    const pos = Math.min(2, base + turn);
+    const angle = pos * 360;
+    spin.style.transform = reduce ? "" : `rotateY(${angle}deg)`;      // upright, facing you; it only turns between steps
+    L.phoneSide(spin, reduce ? 0 : angle);
+    // screen index: switch halfway through the turn, when the back is towards the viewer
+    const idx = Math.min(2, Math.floor(pos + 0.5));
+    if (!front.src.endsWith(screens[idx])) front.src = screens[idx];
+    psteps.forEach((el, i) => el.classList.toggle("on", i === Math.round(pos)));
+  });
+})();
+</script>
+</body>
+</html>
