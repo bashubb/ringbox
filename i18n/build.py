@@ -120,6 +120,18 @@ def fix_jsonld(src, dirname, code, sub, T):
     return LD.sub(one, src)
 
 
+def localize_media(src, dirname):
+    """Podmienia assets/media/<plik> na assets/<kod>/<plik>, gdy wersja językowa istnieje
+    (zrzuty telefonu, film hero i plakaty); brak pliku = zostaje angielski."""
+    mdir = os.path.join(DOCS, "assets", dirname)
+    if not os.path.isdir(mdir):
+        return src
+    for name in sorted(os.listdir(mdir)):
+        if os.path.exists(os.path.join(DOCS, "assets", "media", name)):
+            src = src.replace("assets/media/" + name, f"assets/{dirname}/{name}")
+    return src
+
+
 def build_lang(dirname, code, mod, source, warn):
     T = mod.T
     out = {}
@@ -140,6 +152,7 @@ def build_lang(dirname, code, mod, source, warn):
         url = page_url(dirname, sub)
         src = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), src, count=1)
         src = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), src, count=1)
+        src = localize_media(src, dirname)
         # zasoby leżą piętro wyżej; adresy absolutne (…/ringbox/assets/) zostają
         src = re.sub(r"(?<![\w/])((?:\.\./)*)assets/", lambda m: "../" + m.group(1) + "assets/", src)
         src = fix_jsonld(src, dirname, code, sub, T)

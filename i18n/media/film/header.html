@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Statyczny header strony produktu (21:9), bez napisów — jeden dla wszystkich języków.
+     Render: node render-header.js OUT.png (3840×1646). Rysunki z film.html. -->
+<style>
+:root { --paper: #f4f2ed; --ink: #151515; --sun: #ffc53d; --sky: #9fd0f2; --lime: #c6e06b; --coral: #ff9a7a; --lilac: #c3b5f7; --rec: #ff5a3c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 823px; overflow: hidden; background: var(--paper); }
+.abs { position: absolute; }
+.card { position: absolute; border-radius: 52px; }
+.pill { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 9999px; background: var(--ink); height: 50px; }
+.pill i { display: block; width: 10px; border-radius: 9999px; background: #fff; }
+.pill b { width: 15px; height: 15px; border-radius: 50%; background: var(--rec); display: block; }
+svg { display: block; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="s" class="abs" style="inset:0"></div>
+<script>
+const s = document.getElementById("s");
+const bars = (n, seed, w, gap, h, color = "#151515") => { let x = seed, o = ""; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; const k = Math.max(0.14, 0.2 + (x / 233280) * 0.8 * Math.sin((i / (n - 1)) * Math.PI * 0.9 + 0.15)); o += `<i style="display:block;flex:none;width:${w}px;height:${(k * h).toFixed(1)}px;border-radius:9999px;background:${color}"></i>`; } return `<div style="display:flex;align-items:center;gap:${gap}px;height:${h}px">${o}</div>`; };
+const pill = (x, y, rot, n, seed) => `<div class="pill" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg)"><b></b><div style="display:flex;align-items:center;gap:4px;height:26px">${Array.from({ length: n }, (_, i) => { seed = (seed * 9301 + 49297) % 233280; return `<i style="width:5px;height:${6 + (seed / 233280) * 20}px"></i>`; }).join("")}</div></div>`;
+const clock = `<svg viewBox="-260 -300 520 600" style="width:520px;height:600px">
+  <g stroke="#151515" stroke-width="26" stroke-linecap="round"><line x1="-120" y1="170" x2="-170" y2="240"/><line x1="120" y1="170" x2="170" y2="240"/></g>
+  <path d="M-205 -120 A120 120 0 0 1 -60 -240 Z" fill="#151515"/><path d="M205 -120 A120 120 0 0 0 60 -240 Z" fill="#151515"/>
+  <rect x="-14" y="-262" width="28" height="70" rx="14" fill="#151515"/>
+  <circle r="200" fill="#ff9a7a" stroke="#151515" stroke-width="26"/><circle r="150" fill="#f4f2ed"/>
+  <g fill="#151515">${Array.from({ length: 12 }, (_, i) => `<rect x="-6" y="-140" width="12" height="${i % 3 ? 18 : 32}" rx="6" transform="rotate(${i * 30})"/>`).join("")}</g>
+  <rect x="-11" y="-90" width="22" height="100" rx="11" fill="#151515" transform="rotate(300)"/>
+  <rect x="-8" y="-125" width="16" height="135" rx="8" fill="#151515" transform="rotate(50)"/>
+  <circle r="18" fill="#ff5a3c"/>
+  ${[-1, 1].map((sg) => [0, 1, 2].map((k) => `<path d="M${sg * (250 + k * 45)} ${-150 - k * 20} q ${sg * 40} 70 0 140" fill="none" stroke="#151515" stroke-width="18" stroke-linecap="round"/>`).join("")).join("")}
+</svg>`;
+const vinyl = `<div style="width:300px;height:300px;border-radius:50%;background:repeating-radial-gradient(circle,#151515 0 5px,#262626 5px 7px);position:relative"><div class="abs" style="inset:32%;border-radius:50%;background:#ffc53d;display:grid;place-items:center"><div style="width:20px;height:20px;border-radius:50%;background:#151515"></div></div><div class="abs" style="left:58%;top:10%;width:54px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);transform:rotate(30deg)"></div></div>`;
+const cup = `<svg viewBox="-300 -330 600 600" style="width:340px;height:340px">
+  ${[-60, 0, 60].map((x, i) => `<path d="M${Array.from({ length: 6 }, (_, k) => `${x + Math.sin(i + k * 0.9) * 22} ${-70 - k * 34}`).join(" L")}" fill="none" stroke="#151515" stroke-width="18" stroke-linecap="round"/>`).join("")}
+  <path d="M-170 -40 H130 V80 A120 120 0 0 1 10 200 H-50 A120 120 0 0 1 -170 80 Z" fill="#fff" stroke="#151515" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M130 0 h30 a50 50 0 0 1 0 100 h-40" fill="none" stroke="#151515" stroke-width="22"/>
+  <rect x="-230" y="210" width="440" height="26" rx="13" fill="#151515"/></svg>`;
+
+s.innerHTML = `
+  <div class="abs" style="left:610px;top:61px;width:700px;height:700px;border-radius:50%;background:var(--sun)"></div>
+  <div class="card" style="left:190px;top:215px;width:400px;height:394px;background:var(--lilac);transform:rotate(-4deg)"></div>
+  <div class="abs" style="left:220px;top:240px;transform:rotate(-4deg)">${cup}</div>
+  <div class="card" style="left:1330px;top:215px;width:400px;height:394px;background:var(--lime);transform:rotate(4deg)"></div>
+  <div class="abs" style="left:1380px;top:262px;transform:rotate(4deg)">${vinyl}</div>
+  <div class="abs" style="left:700px;top:112px;margin-top:0">${clock}</div>
+`;
+window.ready = document.fonts.ready;
+</script>
+</body>
+</html>

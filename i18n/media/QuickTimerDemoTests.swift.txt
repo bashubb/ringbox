@@ -1,0 +1,62 @@
+import XCTest
+
+final class QuickTimerDemoTests: XCTestCase {
+    func base(_ lang: String) -> [String] {
+        ["-AppleLanguages", "(\(lang))", "-AppleLocale", lang.replacingOccurrences(of: "-", with: "_"),
+         "-com.bashubb.alarmrecorder.language", lang, "-mockPurchases", "-ringbox.localPremiumUnlocked", "YES"]
+    }
+    @MainActor
+    func allow() {
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let a = sb.alerts.buttons.element(boundBy: 1)
+        if a.waitForExistence(timeout: 3) { a.tap() }
+    }
+    @MainActor
+    func testWeb() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let dir = env["RBX_DIR"] else { throw XCTSkip("RBX_DIR") }
+        let lang = env["RBX_LANG"] ?? "en"
+        let only = env["RBX_ONLY"] ?? "abcd"
+        func shot(_ n: String) { try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(n).png")) }
+        let app = XCUIApplication()
+        // f4: new alarm editor
+        if only.contains("a") {
+            app.launchArguments = base(lang) + ["-settings.hasSeenOnboarding", "YES"]
+            app.launch(); sleep(5)
+            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.89, dy: 0.075)).tap()
+            sleep(3); shot("f4-editor")
+            app.terminate()
+        }
+        // f5: recording + trim (Sounds tab)
+        if only.contains("b") {
+            app.launchArguments = base(lang) + ["-settings.hasSeenOnboarding", "YES", "-tab", "sounds"]
+            app.launch(); sleep(5); if env["RBX_PROBE"] != nil { shot("probe") }
+            let w = app.windows.firstMatch
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: Double(env["RBX_Y"] ?? "0.575")!)).tap()
+            sleep(2); shot("f5-0")
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.563)).tap()
+            allow(); sleep(4)
+            shot("f5-recording")
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.603)).tap()
+            sleep(3); shot("f5-trim")
+            app.terminate()
+        }
+        // f6: quick timer recording
+        if only.contains("c") {
+            app.launchArguments = base(lang) + ["-settings.hasSeenOnboarding", "YES", "-tab", "timer"]
+            app.launch(); sleep(4)
+            let open = app.buttons["quickTimer.open"]
+            XCTAssertTrue(open.waitForExistence(timeout: 10))
+            open.tap(); sleep(5)
+            shot("f6-quick")
+            app.terminate()
+        }
+        // f7: celebration
+        if only.contains("d") {
+            app.launchArguments = base(lang) + ["-settings.hasSeenOnboarding", "NO", "-onboardingStep", "celebrate"]
+            app.launch(); sleep(5)
+            shot("f7-done")
+            app.terminate()
+        }
+    }
+}

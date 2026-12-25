@@ -1,0 +1,490 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Manrope"; src: url("manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; src: url("manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Manrope"; src: url("manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0100-024F; }
+:root { --paper: #f4f2ed; --ink: #151515; --sun: #ffc53d; --sky: #9fd0f2; --lime: #c6e06b; --coral: #ff9a7a; --lilac: #c3b5f7; --rec: #ff5a3c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); }
+body { font-family: "Manrope", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.sc { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.sc.on { visibility: visible; }
+.u { font-size: calc(var(--u) * 1px); }
+.title { position: absolute; font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; font-size: calc(var(--u) * 118px * var(--fs)); }
+.wide .title { left: 7%; top: 50%; transform: translateY(-50%); width: 46%; }
+.tall .title { left: 8%; right: 8%; top: 11%; }
+.ln { display: block; }
+.m { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.02em 0.16em; margin: -0.04em -0.02em -0.16em; }
+.w { display: inline-block; will-change: transform; }
+.vis { position: absolute; display: grid; place-items: center; }
+.wide .vis { left: 50%; right: 3%; top: 4%; bottom: 4%; }
+.tall .vis { left: 4%; right: 4%; top: 36%; bottom: 5%; }
+.abs { position: absolute; }
+.pill { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.32em 0.7em; border-radius: 9999px; font-weight: 700; white-space: nowrap; }
+.card { position: absolute; border-radius: calc(var(--u) * 40px); }
+svg { display: block; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="strings.js"></script>
+<script>
+const LANG = new URLSearchParams(location.search).get("lang") || "en";
+const S = STRINGS[LANG];
+const FS = S.fs;
+if (S.font) document.body.style.fontFamily = S.font + ", \"Manrope\", system-ui, sans-serif";
+if (S.track === 0) document.head.insertAdjacentHTML("beforeend", "<style>* { letter-spacing: 0 !important; } .m { padding-top: 0.22em; margin-top: -0.22em; padding-bottom: 0.2em; margin-bottom: -0.2em; }</style>");
+const stage = document.getElementById("stage");
+const W = innerWidth, H = innerHeight, WIDE = W >= H;
+const U = Math.min(W, H) / 1080;
+stage.classList.add(WIDE ? "wide" : "tall");
+stage.style.setProperty("--u", U);
+stage.style.setProperty("--fs", FS);
+const px = (v) => v * U + "px";
+
+// ---------- easing ----------
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const P = (t, a, b) => cl((t - a) / (b - a));
+const oE = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const oC = (t) => 1 - Math.pow(1 - t, 3);
+const iO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const oB = (t) => { const c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const spr = (t, f = 14, d = 7) => (t <= 0 ? 0 : 1 - Math.exp(-d * t) * Math.cos(f * t));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// kinetic words: "<b>" marks a highlighted word
+function words(lines, cls = "") {
+  return lines.map((ln) => `<span class="ln ${cls}">` + ln.split(" ").map((w) => `<span class="m"><span class="w">${w}</span></span>`).join(" ") + `</span>`).join("");
+}
+function riseWords(root, lt, t0, step = 0.07, dur = 0.55, from = 115) {
+  root.querySelectorAll(".w").forEach((w, i) => {
+    const e = oE(P(lt, t0 + i * step, t0 + i * step + dur));
+    w.style.transform = `translate3d(0, ${(1 - e) * from}%, 0) rotate(${(1 - e) * 6}deg)`;
+  });
+}
+function el(root, sel) { return root.querySelector(sel); }
+
+const asLines = (v) => (Array.isArray(v) ? v : [v]);
+const graphemes = (str) => (window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter(LANG, { granularity: "grapheme" }).segment(str), (x) => x.segment) : Array.from(str));
+
+// ---------- reusable drawings ----------
+const clockSVG = `
+<svg viewBox="-260 -300 520 600" class="clock">
+  <g class="legs" stroke="#151515" stroke-width="26" stroke-linecap="round"><line x1="-120" y1="170" x2="-170" y2="240"/><line x1="120" y1="170" x2="170" y2="240"/></g>
+  <g class="bellL"><path d="M-205 -120 A120 120 0 0 1 -60 -240 Z" fill="#151515"/></g>
+  <g class="bellR"><path d="M205 -120 A120 120 0 0 0 60 -240 Z" fill="#151515"/></g>
+  <rect class="hammer" x="-14" y="-262" width="28" height="70" rx="14" fill="#151515"/>
+  <circle r="200" fill="#ff9a7a" stroke="#151515" stroke-width="26"/>
+  <circle r="150" fill="#f4f2ed"/>
+  <g fill="#151515">${Array.from({ length: 12 }, (_, i) => `<rect x="-6" y="-140" width="12" height="${i % 3 ? 18 : 32}" rx="6" transform="rotate(${i * 30})"/>`).join("")}</g>
+  <rect class="hh" x="-11" y="-90" width="22" height="100" rx="11" fill="#151515"/>
+  <rect class="mh" x="-8" y="-125" width="16" height="135" rx="8" fill="#151515"/>
+  <circle r="18" fill="#ff5a3c"/>
+</svg>`;
+const ringLines = `<svg viewBox="-400 -400 800 800" class="rings abs" style="inset:0;width:100%;height:100%">
+  ${[-1, 1].map((s) => [0, 1, 2].map((k) => `<path class="rl" data-k="${k}" d="M${s * (250 + k * 45)} ${-150 - k * 20} q ${s * 40} 70 0 140" fill="none" stroke="#151515" stroke-width="18" stroke-linecap="round"/>`).join("")).join("")}
+</svg>`;
+function waveBars(n, seed, cls = "") {
+  let x = seed, out = "";
+  for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; const h = 0.18 + (x / 233280) * 0.82 * Math.sin((i / (n - 1)) * Math.PI * 0.9 + 0.15); out += `<i class="${cls}" style="--h:${Math.max(0.12, h).toFixed(3)}"></i>`; }
+  return out;
+}
+
+// ---------- scenes ----------
+const scenes = [];
+function scene(o) { scenes.push(o); return o; }
+
+// 1. Every alarm sounds the same
+scene({
+  id: "same", t0: 0, t1: 2.55, bg: "var(--paper)", hero: 1.9,
+  html: `<div class="title">${words(S.same)}</div>
+    <div class="vis"><div class="clockbox abs" style="width:${px(560)};height:${px(640)}">${ringLines}${clockSVG}</div></div>
+    <div class="beeps abs" style="inset:0"></div>`,
+  build(r) {
+    const box = el(r, ".beeps");
+    const spots = WIDE
+      ? [[0.08, 0.14], [0.3, 0.1], [0.55, 0.09], [0.86, 0.12], [0.06, 0.86], [0.27, 0.9], [0.5, 0.88], [0.78, 0.9], [0.94, 0.5], [0.44, 0.24], [0.2, 0.32], [0.66, 0.78], [0.38, 0.72], [0.92, 0.3]]
+      : [[0.12, 0.06], [0.5, 0.05], [0.86, 0.08], [0.1, 0.42], [0.88, 0.4], [0.15, 0.95], [0.5, 0.96], [0.85, 0.93], [0.12, 0.66], [0.88, 0.7], [0.32, 0.36], [0.7, 0.34], [0.3, 0.84], [0.72, 0.82]];
+    r._beeps = spots.map(([x, y], i) => {
+      const b = document.createElement("span");
+      b.className = "pill abs";
+      b.style.cssText = `left:${x * 100}%;top:${y * 100}%;background:#151515;color:#fff;font-size:${px(34)};letter-spacing:0.08em`;
+      b.innerHTML = `<i style="width:${px(14)};height:${px(14)};border-radius:50%;background:#ff5a3c;display:inline-block"></i>BEEP`;
+      box.append(b); return { b, i, rot: ((i * 37) % 21) - 10 };
+    });
+  },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.12, 0.08);
+    const box = el(r, ".clockbox");
+    const enter = spr(P(lt, 0, 0.9), 12, 6);
+    const ring = lt > 0.55 ? Math.sin(lt * Math.PI * 2 * 17) * 7 * cl((lt - 0.55) * 4) : 0;
+    box.style.transform = `translate3d(0, ${(1 - enter) * 260}px, 0) scale(${0.6 + 0.4 * enter}) rotate(${ring}deg)`;
+    const hand = lt * 140;
+    el(r, ".mh").setAttribute("transform", `rotate(${hand})`);
+    el(r, ".hh").setAttribute("transform", `rotate(${hand / 12 + 210})`);
+    el(r, ".hammer").setAttribute("transform", `rotate(${Math.sin(lt * Math.PI * 2 * 17) * 22} 0 -190)`);
+    r.querySelectorAll(".rl").forEach((p) => { const k = +p.dataset.k; const on = lt > 0.6 && Math.sin(lt * 26 - k * 1.2) > -0.2; p.style.opacity = on ? 1 : 0; });
+    r._beeps.forEach(({ b, i, rot }) => {
+      const e = oB(P(lt, 1.05 + i * 0.045, 1.35 + i * 0.045));
+      const shake = lt > 1.4 ? Math.sin(lt * 60 + i) * 2 : 0;
+      b.style.transform = `translate(-50%, -50%) scale(${e}) rotate(${rot + shake}deg)`;
+      b.style.opacity = e > 0.02 ? 1 : 0;
+    });
+  },
+});
+
+// 2. What if it rang with … (the pill grows into the next scene)
+scene({
+  id: "whatif", t0: 2.3, t1: 3.95, bg: "var(--sun)", hero: 1.2,
+  html: `<div class="wf abs" style="left:${WIDE ? "8%" : "8%"};right:8%;top:50%;transform:translateY(-50%);font-weight:700;letter-spacing:-0.05em;line-height:0.98;font-size:${px((WIDE ? 168 : 132) * FS)}">
+      ${words(S.whatif)}<span class="ln"><span class="pillx" style="display:inline-block;height:1em;vertical-align:-0.12em;border-radius:9999px;background:#9fd0f2;width:0"></span></span></div>`,
+  enter(r, T) { const e = iO(P(T, 2.15, 2.6)); const c = scenes[0]._clock || [W * 0.75, H * 0.5]; const R = Math.hypot(W, H) * e; r.style.clipPath = `circle(${R}px at ${c[0]}px ${c[1]}px)`; },
+  render(r, lt) {
+    riseWords(r, lt, 0.12, 0.06, 0.5);
+    const p = el(r, ".pillx");
+    const e = oE(P(lt, 0.55, 1.0));
+    p.style.width = (e * (WIDE ? 3.4 : 2.6)).toFixed(3) + "em";
+  },
+});
+
+// 3. your voice
+scene({
+  id: "voice", t0: 3.55, t1: 5.45, bg: "var(--sky)", hero: 1.4,
+  html: `<div class="title">${words(asLines(S.items[0]))}</div>
+    <div class="vis">
+      <div class="rec abs" style="width:${px(760)};height:${px(500)}">
+        <div class="card" style="inset:0;background:#fff"></div>
+        <div class="abs" style="left:${px(48)};top:${px(44)};font-weight:700;font-size:${px(30)};display:flex;align-items:center;gap:${px(14)}"><i class="dot" style="width:${px(20)};height:${px(20)};border-radius:50%;background:#ff5a3c;display:inline-block"></i><span class="cnt">0:00</span><span style="opacity:.45">/ 1:30</span></div>
+        <div class="bars abs" style="left:${px(48)};right:${px(48)};top:${px(130)};height:${px(200)};display:flex;align-items:center;gap:${px(7)}">${waveBars(44, 11, "vb")}</div>
+        <div class="micb abs" style="left:50%;bottom:${px(-56)};width:${px(140)};height:${px(140)}">
+          <span class="pulse abs" style="inset:0;border-radius:50%;border:${px(6)} solid #ff5a3c"></span>
+          <span class="pulse abs" style="inset:0;border-radius:50%;border:${px(6)} solid #ff5a3c"></span>
+          <span class="abs" style="inset:0;border-radius:50%;background:#151515;display:grid;place-items:center"><span style="width:${px(46)};height:${px(46)};border-radius:${px(10)};background:#ff5a3c"></span></span>
+        </div>
+        <div class="bub abs pill" style="right:${px(-40)};top:${px(-70)};background:#151515;color:#fff;font-size:${px(36)};padding:${px(22)} ${px(34)};border-radius:${px(36)}">“${S.bubble}”</div>
+      </div>
+    </div>`,
+  build(r) { r.querySelectorAll(".vb").forEach((b) => { b.style.cssText += `;flex:1;border-radius:9999px;background:#151515;height:calc(var(--h) * 100%)`; }); },
+  enter(r, T) {
+    // the pill of the previous scene grows into this one
+    const s = scenes[1]; const pr = s._pill || { x: W * 0.4, y: H * 0.6, w: 300, h: 120 };
+    const e = iO(P(T, 3.5, 3.95));
+    const x0 = lerp(pr.x, 0, e), y0 = lerp(pr.y, 0, e), x1 = lerp(pr.x + pr.w, W, e), y1 = lerp(pr.y + pr.h, H, e);
+    r.style.clipPath = `inset(${y0}px ${W - x1}px ${H - y1}px ${x0}px round ${lerp(pr.h / 2, 0, e)}px)`;
+  },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.35, 0.07);
+    const sub = el(r, ".sub"); if (sub) { const se = oC(P(lt, 0.7, 1.2)); sub.style.opacity = se; sub.style.transform = `translateY(${(1 - se) * 30}px)`; }
+    const card = el(r, ".rec"); const ce = spr(P(lt, 0.3, 1.2), 12, 6);
+    card.style.transform = `translateY(${(1 - ce) * 400}px) rotate(${(1 - ce) * 8 - 2}deg)`;
+    const rec = P(lt, 0.55, 1.75);
+    r.querySelectorAll(".vb").forEach((b, i, a) => { const on = i / a.length < rec; b.style.transform = `scaleY(${on ? 1 : 0.06})`; b.style.opacity = on ? 1 : 0.25; });
+    el(r, ".cnt").textContent = "0:0" + Math.min(4, Math.floor(rec * 4.99));
+    el(r, ".dot").style.opacity = Math.sin(lt * 14) > 0 ? 1 : 0.25;
+    r.querySelectorAll(".pulse").forEach((p, k) => { const ph = ((lt * 1.2 + k * 0.5) % 1); p.style.transform = `scale(${1 + ph * 0.9})`; p.style.opacity = (1 - ph) * cl((lt - 0.5) * 4); });
+    el(r, ".micb").style.transform = `translateX(-50%) scale(${oB(P(lt, 0.45, 0.8))})`;
+    const be = oB(P(lt, 0.95, 1.3)); el(r, ".bub").style.transform = `scale(${be}) rotate(${3 - be * 6}deg)`; el(r, ".bub").style.transformOrigin = "90% 100%";
+  },
+});
+
+// 4. your dog
+scene({
+  id: "dog", t0: 5.2, t1: 7.0, bg: "var(--coral)", hero: 1.3,
+  html: `<div class="title">${words(asLines(S.items[1]))}</div>
+    <div class="vis">
+      <div class="dogbox abs" style="width:${px(760)};height:${px(620)}">
+        <div class="dog abs" style="left:50%;top:44%;font-size:${px(300)};line-height:1">🐕</div>
+        ${graphemes(S.woof).map((c, i) => `<span class="wl abs" data-i="${i}" style="left:50%;top:40%;font-weight:800;font-size:${px(150)};letter-spacing:-0.04em;color:#151515">${c}</span>`).join("")}
+        <div class="acard abs" style="left:50%;bottom:0;width:${px(620)};height:${px(130)};background:#fff;border-radius:${px(36)};display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:${px(24)};padding:0 ${px(34)}">
+          <span style="font-weight:700;font-size:${px(64)};letter-spacing:-0.04em">12:40</span>
+          <span style="font-weight:700;font-size:${px(30)}">${S.woof} 🐕<br><span style="font-weight:600;opacity:.6;font-size:${px(24)}">0:02</span></span>
+          <span style="width:${px(70)};height:${px(70)};border-radius:50%;background:#151515;display:grid;place-items:center"><svg viewBox="0 0 10 10" style="width:${px(26)}"><path d="M2 1 L9 5 L2 9 Z" fill="#fff"/></svg></span>
+        </div>
+      </div>
+    </div>`,
+  enter(r, T) { const e = iO(P(T, 5.2, 5.6)); r.style.transform = `translate3d(${(1 - e) * W}px,0,0)`; const prev = scenes[2].root; prev.style.transform = `translate3d(${-e * W * 0.35}px,0,0)`; },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.25, 0.07);
+    const sub = el(r, ".sub"); if (sub) { const se = oC(P(lt, 0.6, 1.1)); sub.style.opacity = se; sub.style.transform = `translateY(${(1 - se) * 30}px)`; }
+    const de = spr(P(lt, 0.25, 1.1), 16, 6); const hop = Math.abs(Math.sin(lt * 9)) * 30 * cl((lt - 0.6) * 3);
+    el(r, ".dog").style.transform = `translate(-50%, -50%) translateY(${-hop}px) scale(${de}) scaleX(-1)`;
+    r.querySelectorAll(".wl").forEach((w) => {
+      const i = +w.dataset.i, e = oE(P(lt, 0.55 + i * 0.07, 1.1 + i * 0.07));
+      const n = r.querySelectorAll(".wl").length, ang = (-60 + i * (n > 1 ? 120 / (n - 1) : 60)) * Math.PI / 180, d = 330 * U * e;
+      w.style.transform = `translate(-50%, -50%) translate(${Math.sin(ang) * d}px, ${-Math.cos(ang) * d * 0.7 - 80 * U * e}px) scale(${0.2 + e * 0.8}) rotate(${(i - (n - 1) / 2) * 14 * e}deg)`;
+      w.style.opacity = e > 0.01 ? 1 : 0;
+    });
+    const ae = spr(P(lt, 0.7, 1.5), 12, 6); el(r, ".acard").style.transform = `translateX(-50%) translateY(${(1 - ae) * 300}px)`;
+  },
+});
+
+// 5. your favourite song (trim to 29 s)
+scene({
+  id: "song", t0: 6.75, t1: 8.75, bg: "var(--lime)", hero: 1.45,
+  html: `<div class="title">${words(asLines(S.items[2]))}</div>
+    <div class="vis">
+      <div class="songbox abs" style="width:${px(780)};height:${px(700)}">
+        <div class="vinyl abs" style="left:50%;top:${px(20)};width:${px(400)};height:${px(400)};margin-left:${px(-200)};border-radius:50%;background:repeating-radial-gradient(circle, #151515 0 ${px(6)}, #262626 ${px(6)} ${px(9)})">
+          <div class="abs" style="inset:32%;border-radius:50%;background:#ffc53d;display:grid;place-items:center"><div style="width:${px(26)};height:${px(26)};border-radius:50%;background:#151515"></div></div>
+          <div class="abs" style="left:58%;top:10%;width:${px(70)};height:${px(10)};border-radius:${px(5)};background:rgba(255,255,255,.25);transform:rotate(30deg)"></div>
+        </div>
+        <div class="trim abs" style="left:0;right:0;bottom:${px(40)};height:${px(170)};border-radius:${px(28)};background:#fff;padding:${px(30)} ${px(36)}">
+          <div class="tb abs" style="left:${px(36)};right:${px(36)};top:${px(30)};bottom:${px(30)};display:flex;align-items:center;gap:${px(5)}">${waveBars(60, 5, "tb2")}</div>
+          <div class="sel abs" style="top:${px(16)};bottom:${px(16)};border:${px(8)} solid #ffc53d;border-radius:${px(18)};box-shadow:0 0 0 2000px rgba(255,255,255,0.65)"></div>
+        </div>
+        <div class="tlab abs pill" style="left:50%;bottom:${px(-40)};background:#151515;color:#fff;font-size:${px(30)}">0:00 · 3:12</div>
+      </div>
+    </div>`,
+  build(r) { r.querySelectorAll(".tb2").forEach((b) => { b.style.cssText += `;flex:1;border-radius:9999px;background:#151515;height:calc(var(--h) * 100%)`; }); el(r, ".trim").style.overflow = "hidden"; },
+  enter(r, T) { const e = iO(P(T, 6.7, 7.1)); const k = (1 - e) * 1.6; r.style.clipPath = `polygon(${(k) * 100}% 0, 100% 0, 100% ${(1 - k + 0.6) * 100}%, ${(k - 0.6) * 100}% 100%)`; if (e >= 1) r.style.clipPath = "none"; },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.2, 0.07);
+    const sub = el(r, ".sub"); if (sub) { const se = oC(P(lt, 0.9, 1.3)); sub.style.opacity = se; sub.style.transform = `translateY(${(1 - se) * 30}px)`; }
+    const ve = spr(P(lt, 0.15, 1.0), 10, 6);
+    el(r, ".vinyl").style.transform = `scale(${ve}) rotate(${lt * 300}deg)`;
+    const te = spr(P(lt, 0.4, 1.1), 12, 6); el(r, ".trim").style.transform = `translateY(${(1 - te) * 300}px)`;
+    const s = oE(P(lt, 0.95, 1.5));
+    const left = lerp(0.0, 0.34, s), right = lerp(1, 0.62, s);
+    const sel = el(r, ".sel"); sel.style.left = `calc(${px(20)} + ${left} * (100% - ${px(40)}))`; sel.style.right = `calc(${px(20)} + ${1 - right} * (100% - ${px(40)}))`;
+    el(r, ".tlab").textContent = s > 0.98 ? "1:05 → 1:34 · 0:29" : "0:00 · 3:12";
+    el(r, ".tlab").style.transform = `translateX(-50%) scale(${oB(P(lt, 0.6, 0.9))})`;
+    el(r, ".tlab").style.background = s > 0.98 ? "#ff5a3c" : "#151515";
+  },
+});
+
+// 6. the coffee machine
+scene({
+  id: "coffee", t0: 8.55, t1: 10.05, bg: "var(--lilac)", hero: 1.0,
+  html: `<div class="title">${words(asLines(S.items[3]))}</div>
+    <div class="vis">
+      <div class="cup abs" style="width:${px(600)};height:${px(600)}">
+        <svg viewBox="-300 -300 600 600" style="width:100%;height:100%">
+          ${[-60, 0, 60].map((x, i) => `<path class="steam" data-i="${i}" d="" fill="none" stroke="#151515" stroke-width="18" stroke-linecap="round"/>`).join("")}
+          <path d="M-170 -40 H130 V80 A120 120 0 0 1 10 200 H-50 A120 120 0 0 1 -170 80 Z" fill="#fff" stroke="#151515" stroke-width="22" stroke-linejoin="round"/>
+          <path d="M130 0 h30 a50 50 0 0 1 0 100 h-40" fill="none" stroke="#151515" stroke-width="22"/>
+          <rect x="-230" y="210" width="440" height="26" rx="13" fill="#151515"/>
+        </svg>
+        <div class="cbars abs" style="right:${px(-30)};top:${px(150)};height:${px(200)};display:flex;align-items:center;gap:${px(10)}">${Array.from({ length: 5 }, () => `<i class="cb" style="width:${px(18)};height:100%;border-radius:9999px;background:#151515;display:block"></i>`).join("")}</div>
+        <div class="ctag abs pill" style="left:${px(-30)};top:${px(60)};background:#151515;color:#fff;font-size:${px(36)}">6:30 ☕</div>
+      </div>
+    </div>`,
+  enter(r, T) { const s = scenes[4]; const c = s._hole || [W * 0.75, H * 0.35]; const e = iO(P(T, 8.45, 8.85)); r.style.clipPath = `circle(${Math.hypot(W, H) * e}px at ${c[0]}px ${c[1]}px)`; },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.2, 0.07);
+    const sub = el(r, ".sub"); if (sub) { const se = oC(P(lt, 0.6, 1.0)); sub.style.opacity = se; sub.style.transform = `translateY(${(1 - se) * 30}px)`; }
+    const ce = spr(P(lt, 0.15, 0.95), 12, 6);
+    el(r, ".cup").style.transform = `translateY(${(1 - ce) * 340}px) rotate(${Math.sin(lt * 30) * 1.5 * cl(lt - 0.4)}deg)`;
+    r.querySelectorAll(".steam").forEach((p) => {
+      const i = +p.dataset.i, x = -60 + i * 60, ph = lt * 6 + i;
+      const pts = Array.from({ length: 6 }, (_, k) => `${x + Math.sin(ph + k * 0.9) * 22} ${-70 - k * 34}`);
+      p.setAttribute("d", "M" + pts.join(" L"));
+      p.style.opacity = cl((lt - 0.5) * 3) * 0.9;
+    });
+    r.querySelectorAll(".cb").forEach((b, i) => { b.style.transform = `scaleY(${0.25 + 0.75 * Math.abs(Math.sin(lt * 11 + i * 1.3)) * cl((lt - 0.45) * 3)})`; });
+    el(r, ".ctag").style.transform = `scale(${oB(P(lt, 0.55, 0.9))}) rotate(-6deg)`;
+  },
+});
+
+// 7. quick montage
+const mont = [[S.items[4], "var(--sun)", "#151515"], [S.items[5], "#151515", "var(--sun)"], [S.items[6], "var(--sky)", "#151515"], [S.items[7], "var(--coral)", "#151515"], [S.items[8], "var(--lime)", "#151515"]];
+mont.forEach(([txt, bg, fg], i) => {
+  const t0 = 10.0 + i * 0.24;
+  scene({
+    id: "m" + i, t0, t1: t0 + 0.26, bg, hero: 0.2, mini: i === 4,
+    html: `<div class="abs" style="inset:0;display:grid;place-items:center"><div class="mt" style="font-weight:700;letter-spacing:-0.05em;color:${fg};font-size:${px((WIDE ? 230 : 170) * FS)};white-space:nowrap">${txt}</div></div>`,
+    render(r, lt) { const e = oE(P(lt, 0, 0.2)); el(r, ".mt").style.transform = `scale(${1.25 - 0.25 * e}) rotate(${(i % 2 ? -1 : 1) * (1 - e) * 4}deg)`; },
+  });
+});
+
+// 8. the time drum
+scene({
+  id: "drum", t0: 11.2, t1: 12.95, bg: "var(--ink)", hero: 1.4,
+  html: `<div class="title" style="color:#fff">${words(S.drum, "")}</div>
+    <div class="vis">
+      <div class="pick abs" style="width:${px(640)};height:${px(560)}">
+        <div class="hl abs" style="left:0;right:0;top:50%;height:${px(130)};margin-top:${px(-65)};border-radius:${px(30)};background:var(--sun)"></div>
+        <div class="col hcol abs" style="left:${px(40)};width:${px(260)};top:0;bottom:0"></div>
+        <div class="abs" style="left:50%;top:50%;transform:translate(-50%,-56%);font-weight:700;font-size:${px(110)};color:#151515;z-index:2">:</div>
+        <div class="col mcol abs" style="right:${px(40)};width:${px(260)};top:0;bottom:0"></div>
+        <div class="chips abs" style="left:50%;bottom:${px(-120)};transform:translateX(-50%);display:flex;gap:${px(14)}">
+          ${[[S.chips[0], "var(--sun)"], [S.chips[1], "var(--lilac)"], [S.chips[2], "var(--sky)"]].map(([t, c]) => `<span class="chip pill" style="background:${c};font-size:${px(34)}">${t}</span>`).join("")}
+        </div>
+      </div>
+    </div>`,
+  build(r) {
+    const mk = (col, vals) => vals.map((v) => { const d = document.createElement("div"); d.className = "num abs"; d.textContent = v; d.style.cssText = `left:0;right:0;top:50%;height:${px(130)};margin-top:${px(-65)};display:grid;place-items:center;font-weight:700;font-size:${px(118)};letter-spacing:-0.04em;font-variant-numeric:tabular-nums;backface-visibility:hidden`; col.append(d); return d; });
+    r._h = mk(el(r, ".hcol"), ["03", "04", "05", "06", "07", "08", "09", "10", "11"]);
+    r._m = mk(el(r, ".mcol"), ["40", "45", "50", "55", "00", "05", "10", "15", "20"]);
+    el(r, ".pick").style.perspective = px(900);
+  },
+  enter(r, T) { const e = iO(P(T, 11.12, 11.32)); r.style.opacity = 1; r.style.clipPath = `inset(${(1 - e) * 50}% 0 ${(1 - e) * 50}% 0)`; },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.15, 0.08);
+    const roll = (nums, target, t0, t1) => {
+      const e = oE(P(lt, t0, t1)); const pos = lerp(target + 7, target, e);
+      nums.forEach((d, i) => {
+        const k = i - (nums.length - 1 - (pos - target)) + (target - 4) * 0; const off = i - pos;
+        const a = off * 26;
+        d.style.transform = `rotateX(${-a}deg) translateZ(${px(230)})`;
+        d.style.opacity = Math.abs(a) > 80 ? 0 : 1 - Math.abs(off) * 0.22;
+        d.style.color = Math.abs(off) < 0.5 ? "#151515" : "#fff";
+      });
+    };
+    roll(r._h, 4, 0.1, 1.05);
+    roll(r._m, 4, 0.2, 1.2);
+    r.querySelectorAll(".col").forEach((c) => (c.style.transformStyle = "preserve-3d"));
+    const he = oE(P(lt, 0.9, 1.2)); el(r, ".hl").style.transform = `scaleX(${0.92 + 0.08 * he})`;
+    r.querySelectorAll(".chip").forEach((c, i) => { const e = oB(P(lt, 1.05 + i * 0.1, 1.35 + i * 0.1)); c.style.transform = `translateY(${(1 - e) * 60}px) scale(${e})`; c.style.opacity = e > 0.02 ? 1 : 0; });
+  },
+});
+
+// 9. quick timer: say it
+scene({
+  id: "timer", t0: 12.85, t1: 14.75, bg: "var(--paper)", hero: 1.75,
+  html: `<div class="title">${words(S.timer)}</div>
+    <div class="vis">
+      <div class="tbox abs" style="width:${px(720)};height:${px(720)}">
+        <div class="say abs pill" style="left:50%;top:${px(0)};background:#151515;color:#fff;font-size:${px(44)};padding:${px(26)} ${px(40)};border-radius:${px(44)}"></div>
+        <svg class="ringsvg abs" viewBox="-200 -200 400 400" style="left:50%;top:${px(130)};width:${px(440)};height:${px(440)};margin-left:${px(-220)}">
+          <circle r="170" fill="#fff"/>
+          <circle r="170" fill="none" stroke="#ebe8e1" stroke-width="34"/>
+          <circle class="arc" r="170" fill="none" stroke="#ff9a7a" stroke-width="34" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="1068" stroke-dashoffset="0"/>
+          <text class="tt" x="0" y="26" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="92" letter-spacing="-4" fill="#151515">12:00</text>
+        </svg>
+        <div class="lock abs" style="left:50%;top:50%;width:${px(600)};padding:${px(36)};border-radius:${px(48)};background:#151515;color:#fff">
+          <div style="display:flex;align-items:center;gap:${px(14)};font-size:${px(26)};font-weight:600;opacity:.7"><span style="width:${px(40)};height:${px(40)};border-radius:${px(10)};background:#ffc53d;display:inline-block"></span>Ringbox · ${S.qt}</div>
+          <div style="font-weight:700;font-size:${px(52)};letter-spacing:-0.03em;margin-top:${px(18)}">${S.say} 🍕</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:${px(14)};margin-top:${px(28)}"><span class="pill" style="justify-content:center;background:rgba(255,255,255,.14);font-size:${px(30)};padding:${px(20)}">${S.snooze}</span><span class="pill" style="justify-content:center;background:#ffc53d;color:#151515;font-size:${px(30)};padding:${px(20)}">${S.stop}</span></div>
+        </div>
+      </div>
+    </div>`,
+  enter(r, T) { const e = iO(P(T, 12.8, 13.15)); r.style.transform = `translate3d(0, ${(1 - e) * H}px, 0)`; },
+  render(r, lt) {
+    riseWords(el(r, ".title"), lt, 0.25, 0.08);
+    const sub = el(r, ".sub"); if (sub) { const se = oC(P(lt, 0.6, 1.0)); sub.style.opacity = se; sub.style.transform = `translateY(${(1 - se) * 30}px)`; }
+    const ws = `“${S.say}.”`.split(" "); const n = Math.floor(P(lt, 0.3, 0.75) * ws.length + 0.001);
+    const say = el(r, ".say"); say.textContent = ws.slice(0, Math.max(1, n)).join(" "); say.style.transform = `translateX(-50%) scale(${oB(P(lt, 0.2, 0.45))})`;
+    const rs = spr(P(lt, 0.35, 1.0), 12, 6); const ring = el(r, ".ringsvg");
+    const cd = P(lt, 0.8, 1.35); const sec = Math.round(720 * (1 - oC(cd)));
+    el(r, ".tt").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+    el(r, ".arc").setAttribute("stroke-dashoffset", (1068 * oC(cd)).toFixed(1));
+    const lk = spr(P(lt, 1.38, 1.9), 13, 6);
+    ring.style.transform = `scale(${rs * (1 - 0.15 * lk)})`; ring.style.opacity = 1 - lk * 0.6;
+    const shake = lt > 1.45 ? Math.sin(lt * 70) * 3 * cl((1.8 - lt) * 3) : 0;
+    el(r, ".lock").style.transform = `translate(-50%, -30%) translateY(${(1 - lk) * 700}px) rotate(${shake}deg)`;
+  },
+});
+
+// 10. mosaic + Not another beep.
+scene({
+  id: "mosaic", t0: 14.6, t1: 16.2, bg: "var(--ink)", mosaic: true,
+  html: `<div class="grid abs" style="inset:0"></div>
+    <div class="nab abs" style="left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:700;letter-spacing:-0.05em;color:#fff;font-size:${px((WIDE ? 150 : 120) * FS)};line-height:1.02;z-index:5">
+      <span class="ln"><span class="mk" style="position:relative;display:inline-block"><span class="mkbg abs" style="left:-0.12em;right:-0.12em;top:0.08em;bottom:0;background:#ffc53d;border-radius:0.14em;transform-origin:0 50%"></span><span style="position:relative;color:#151515">${words([S.nab])}</span></span></span>
+    </div>`,
+});
+
+// 11. end card
+scene({
+  id: "end", t0: 16.0, t1: 99, bg: "transparent",
+  html: `<div class="ec abs" style="left:50%;top:50%;width:${WIDE ? px(1300) : px(940)};height:${WIDE ? px(760) : px(1100)};border-radius:${px(64)};background:var(--paper);display:grid;place-items:center;text-align:center">
+      <div>
+        <img class="ico" src="icon-512.png" style="width:${px(190)};height:${px(190)};border-radius:${px(44)};margin:0 auto ${px(36)}">
+        <div class="nm" style="font-weight:700;letter-spacing:-0.05em;font-size:${px(170)};line-height:1">${words(["Ringbox"])}</div>
+        <div class="tag" style="margin-top:${px(22)};font-weight:600;font-size:${px(40)};color:#5e5c57">${S.tag}</div>
+        <div class="cta pill" style="margin-top:${px(46)};background:#151515;color:#fff;font-size:${px(36)};padding:${px(24)} ${px(44)}">${SOON[LANG]}</div>
+      </div>
+    </div>`,
+  render(r, lt) {
+    const ce = spr(P(lt, 0, 0.8), 9, 6);
+    el(r, ".ec").style.transform = `translate(-50%, -50%) translateY(${(1 - ce) * H * 0.9}px) rotate(${(1 - ce) * -6}deg)`;
+    const ie = oB(P(lt, 0.35, 0.75)); el(r, ".ico").style.transform = `scale(${ie}) rotate(${Math.sin(lt * 30) * 6 * cl((1.3 - lt) * 2) * (lt > 0.7 ? 1 : 0)}deg)`;
+    riseWords(el(r, ".nm"), lt, 0.5, 0.06);
+    const te = oC(P(lt, 0.8, 1.2)); el(r, ".tag").style.opacity = te; el(r, ".tag").style.transform = `translateY(${(1 - te) * 20}px)`;
+    const be = oB(P(lt, 1.0, 1.35)); el(r, ".cta").style.transform = `scale(${be})`;
+  },
+});
+
+// ---------- build ----------
+scenes.forEach((s, i) => {
+  const r = document.createElement("div");
+  r.className = "sc"; r.style.background = s.bg; r.style.zIndex = i + 1;
+  r.innerHTML = s.html; stage.append(r); s.root = r;
+  if (s.build) s.build(r);
+});
+// geometry hand-offs between scenes, measured once
+function measure() {
+  const c = scenes[0].root.querySelector(".clockbox").getBoundingClientRect(); scenes[0]._clock = [c.x + c.width / 2, c.y + c.height / 2];
+  const s1 = scenes[1]; s1.render(s1.root, 1.2); const pr = s1.root.querySelector(".pillx").getBoundingClientRect(); s1._pill = { x: pr.x, y: pr.y, w: pr.width, h: pr.height };
+  const s4 = scenes[4]; s4.render(s4.root, 1.5); const v = s4.root.querySelector(".vinyl").getBoundingClientRect(); s4._hole = [v.x + v.width / 2, v.y + v.height / 2];
+}
+
+// mosaic: frozen copies of the scenes, the camera pulls back from the last one
+let mos = null;
+function buildMosaic() {
+  const m = scenes.find((s) => s.mosaic); const grid = m.root.querySelector(".grid");
+  const picks = ["same", "voice", "dog", "song", "coffee", "drum", "timer", "whatif", "m1"];
+  const cols = WIDE ? 3 : 3, rows = 3, sc = WIDE ? 0.29 : 0.29;
+  const cw = W * sc, ch = H * sc, gx = W * 0.035, gy = H * 0.035;
+  const totalW = cols * cw + (cols - 1) * gx, totalH = rows * ch + (rows - 1) * gy;
+  mos = picks.map((id, k) => {
+    const s = scenes.find((q) => q.id === id);
+    const r = document.createElement("div"); r.className = "mcard"; r.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden;background:${s.bg};border-radius:${48 / sc}px;transform-origin:0 0`;
+    r.innerHTML = s.html; grid.append(r); if (s.build) s.build(r); s.render && s.render(r, s.hero || 1);
+    const c = k % cols, rr = Math.floor(k / cols);
+    const x = (W - totalW) / 2 + c * (cw + gx), y = (H - totalH) / 2 + rr * (ch + gy);
+    return { r, x, y, rot: ((k * 53) % 9) - 4 };
+  });
+  m._mos = mos; m._sc = sc;
+  m.render = (r, lt) => {
+    // camera: from the timer card filling the screen to the whole wall
+    const e = iO(P(lt, 0, 0.75)); const focus = mos[6];
+    const camS = lerp(1 / sc, 1, e);
+    const fx = focus.x + (W * sc) / 2, fy = focus.y + (H * sc) / 2;
+    const tx = lerp(W / 2 - fx * camS, W / 2 - (W / 2) * camS, e), ty = lerp(H / 2 - fy * camS, H / 2 - (H / 2) * camS, e);
+    grid.style.transform = `translate(${tx}px, ${ty}px) scale(${camS})`; grid.style.transformOrigin = "0 0";
+    mos.forEach((q, k) => { const d = 1 + Math.sin(lt * 1.5 + k) * 0.01; q.r.style.transform = `translate(${q.x}px, ${q.y}px) rotate(${q.rot * e}deg) scale(${sc * d})`; q.r.style.filter = `brightness(${lerp(1, 0.45, oC(P(lt, 0.55, 1.0)))})`; });
+    const ne = P(lt, 0.6, 1.4); riseWords(r.querySelector(".nab"), lt, 0.6, 0.07);
+    const bg = r.querySelector(".mkbg"); bg.style.transform = `scaleX(${oE(P(lt, 0.95, 1.3))})`;
+  };
+}
+
+// ---------- the clock of the film ----------
+const DURATION = 18.5;
+const SLOW = [[1.25, 2.0, 0.5], [2.95, 3.45, 0.45], [4.25, 5.1, 0.5], [5.95, 6.6, 0.5], [7.65, 8.35, 0.5], [9.15, 9.95, 0.5], [10.0, 11.2, 0.55], [12.05, 12.8, 0.5], [13.4, 14.5, 0.55], [15.4, 16.0, 0.45]];
+// real seconds → film seconds
+function filmTime(t) {
+  let real = 0, film = 0;
+  for (const [a, b, rate] of SLOW) {
+    if (t <= real + (a - film)) return film + (t - real);
+    real += a - film; film = a;
+    const len = (b - a) / rate;
+    if (t <= real + len) return a + (t - real) * rate;
+    real += len; film = b;
+  }
+  return film + (t - real);
+}
+const REAL = (() => { let real = 0, film = 0; for (const [a, b, rate] of SLOW) { real += a - film + (b - a) / rate; film = b; } return real + DURATION - film; })();
+window.renderReal = (t) => window.render(filmTime(t));
+window.render = (T) => {
+  scenes.forEach((s, i) => {
+    const pre = s.enter ? 0.5 : 0; const on = T >= s.t0 - (s.enter ? 0.0 : 0) && T < s.t1;
+    s.root.classList.toggle("on", on);
+    if (!on) return;
+    s.root.style.transform = ""; s.root.style.clipPath = "";
+    if (s.enter) s.enter(s.root, T);
+    if (s.render) s.render(s.root, T - s.t0);
+  });
+  // the scene before a push keeps moving: re-apply pushes after renders
+  const dog = scenes.find((s) => s.id === "dog"); if (T >= dog.t0 && T < dog.t0 + 0.45) dog.enter(dog.root, T);
+};
+window.ready = document.fonts.ready.then(() => new Promise((res) => {
+  const img = new Image(); img.onload = img.onerror = res; img.src = "icon-512.png";
+})).then(() => { measure(); buildMosaic(); window.render(0); return REAL; });
+</script>
+</body>
+</html>

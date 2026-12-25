@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ringbox search asset (static)</title>
+<style>
+@font-face { font-family: "Manrope"; src: url("manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; src: url("manrope-latin.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Manrope"; src: url("manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0100-024F; }
+:root { --ink:#151515; --sun:#FFC53D; --lime:#C6E06B; --coral:#FF9A7A; --lilac:#C3B5F7; --chip:#E8E5DE; --ink2:#5E5C57; --font:"Manrope"; --track:-0.03em; --fs:1; }
+html,body { margin:0; background:#F4F2ED; }
+body { font-family: var(--font), "Manrope", system-ui, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+#root { position:relative; width:1620px; height:1080px; overflow:hidden; background:#F4F2ED; }
+.abs { position:absolute; }
+.col { left:96px; top:0; bottom:0; width:760px; display:flex; flex-direction:column; justify-content:center; gap:34px; }
+h1 { margin:0; font-size:calc(112px * var(--fs)); line-height:1.1; font-weight:800; letter-spacing:var(--track); display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.mk { white-space:nowrap; display:inline-block; background:var(--sun); padding:0 22px 10px; margin-left:-22px; margin-top:10px; border-radius:26px; }
+.sub { font-size:40px; line-height:1.3; font-weight:500; color:var(--ink2); }
+.pills { display:flex; flex-wrap:wrap; gap:12px; max-width:760px; }
+.pill { height:60px; padding:0 28px; border-radius:30px; background:var(--chip); font-size:28px; font-weight:700; display:flex; align-items:center; white-space:nowrap; }
+.pill.first { background:var(--ink); color:#fff; }
+</style></head>
+<body>
+<div id="root">
+  <div class="abs" style="left:880px;top:170px;width:720px;height:720px;border-radius:50%;background:var(--sun)"></div>
+  <img id="phone" class="abs" style="left:940px;top:120px;width:640px;display:block" alt="">
+  <div class="abs col">
+    <div style="display:flex;align-items:center;gap:20px">
+      <img src="icon-512.png" style="width:72px;height:72px;border-radius:20px;display:block" alt="">
+      <div style="font-size:44px;font-weight:800;letter-spacing:-0.01em">Ringbox</div>
+    </div>
+    <h1><span id="a"></span><span id="b"></span><span class="mk" id="m"></span></h1>
+    <div class="sub" id="sub"></div>
+    <div class="pills" id="pills"></div>
+  </div>
+  <div class="abs" style="left:880px;top:880px;width:480px;height:132px;border-radius:66px;background:#000;display:flex;align-items:center;gap:20px;padding:0 24px 0 30px;box-sizing:border-box">
+    <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="25" r="14" fill="none" stroke="#C6E06B" stroke-width="4"/><path d="M22 25l6-7M17 6h10" stroke="#C6E06B" stroke-width="4" stroke-linecap="round"/></svg>
+    <div style="flex:1;line-height:1.05"><div style="font-size:52px;font-weight:800;color:#fff;letter-spacing:-0.02em">11:00</div><div id="cake" style="font-size:24px;font-weight:700;color:#C6E06B"></div></div>
+    <div style="width:72px;height:72px;border-radius:50%;background:#C6E06B;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M9 5v18M19 5v18" stroke="#151515" stroke-width="5" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="abs" style="left:1390px;top:810px;width:210px;height:210px;border-radius:44px;background:var(--coral);padding:26px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="width:64px;height:64px;border-radius:50%;background:#151515;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 32 32"><rect x="12" y="4" width="8" height="15" rx="4" fill="#FF9A7A"/><path d="M7 15a9 9 0 0018 0M16 24v4" stroke="#FF9A7A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
+    <div id="say" style="font-size:26px;font-weight:800;line-height:1.12"></div>
+  </div>
+  <div class="abs" style="left:1364px;top:28px;width:236px;height:178px;border-radius:44px;background:var(--lilac);padding:22px 26px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+    <div id="wave" style="display:flex;align-items:center;justify-content:space-between;height:60px"></div>
+    <div style="line-height:1.1"><div style="font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1">0:29</div><div id="best" style="font-size:24px;font-weight:700;opacity:.72;white-space:nowrap"></div></div>
+  </div>
+</div>
+<script src="search-static-strings.js"></script>
+<script>
+const q = new URLSearchParams(location.search), L = q.get("lang") || "en", S = SS[L];
+const r = document.documentElement.style;
+if (S.fs) r.setProperty("--fs", S.fs);
+if (S.font) r.setProperty("--font", S.font);
+if (S.track === 0) r.setProperty("--track", "0");
+document.getElementById("phone").src = q.get("phone") || "phone-en.png";
+const $ = (i) => document.getElementById(i);
+$("a").textContent = S.a; $("b").textContent = S.b; $("m").textContent = S.m;
+$("sub").innerHTML = S.sub.map((t) => `<div>${t}</div>`).join("");
+$("pills").innerHTML = S.pills.map((t, i) => `<div class="pill${i ? "" : " first"}">${t}</div>`).join("");
+$("cake").textContent = S.cake; $("say").textContent = S.say; $("best").textContent = S.best;
+$("wave").innerHTML = [16,34,22,52,38,60,44,28,54,26,40,18].map((h) => `<div style="width:8px;border-radius:4px;background:#151515;height:${h}px"></div>`).join("");
+window.ready = document.fonts.ready;
+</script>
+</body></html>
