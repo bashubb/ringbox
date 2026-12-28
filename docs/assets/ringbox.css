@@ -28,7 +28,7 @@
 .island { color: #fff; }
 .island .links a { color: rgba(255, 255, 255, 0.72); }
 @media (hover: hover) and (pointer: fine) { .island .links a:hover, .island .links a[aria-current="true"] { color: #fff; } }
-.island .cta[aria-disabled="true"] { background: var(--sun); color: var(--text); }
+.island .cta, .island .cta[aria-disabled="true"] { background: var(--sun); color: var(--text); }
 .burger span { background: #fff; }
 
 .phone { box-shadow: none; }

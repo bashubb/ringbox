@@ -2,6 +2,21 @@
 
 Stan na 17.10.2026. Strona gotowa (bashubb.com/ringbox/), film motion graphics (16:9 i 9:16), privacy i support w nowym stylu, karta podglądu linku zrobiona.
 
+## Stan na 28.12.2026: gotowe do przełączenia
+- Strona w 9 językach sprawdzona z kodem aplikacji. Nazwy (Quick timer) i zakres Plusa na stronie wsparcia poprawione.
+- Tytuły i opisy pod frazy z Google (DataForSEO, 28.12.2026). Teksty nie mówią już „coming soon”; status pokazują tylko przyciski.
+- Próba premiery na kopii: linki, baner Safari i przyciski działają. Układy komputera i telefonów mieszczą się.
+- Polityka prywatności bez zmian.
+
+## W dniu premiery (App Store pokazuje aplikację)
+1. `Tools/bashubb-tools/store.py`: Ringbox `"live": True`, potem `python3 store.py ringbox studio`.
+2. Poradniki `content/ringbox/*.md`: `status: published`, daty `published` i `updated`, potem `python3 guides.py build` i `check`. Najpierw recenzent i zgoda Huberta.
+3. Dodać link do poradników na angielskiej stronie głównej Ringboxa, potem `python3 i18n/build.py`.
+4. bashubb.com: karta Ringbox do „Available now”, JSON-LD.
+5. Commit i push, sprawdzenie na żywo, posty z `flahship bets/Ringbox/Docs/social/posts.md`.
+
+Poniżej starsza lista z października, częściowo nieaktualna (`store.py` robi większość jej punktów).
+
 ## Do potwierdzenia z aplikacją
 - [ ] Cennik: Free (nielimitowane alarmy + 1 własny dźwięk) i **Ringbox Plus** „yearly or once”. Strona nie podaje kwot („price for your country in the app”). Zgadza się z wersją do review?
 - [ ] Privacy „Last updated: October 13, 2026”: RevenueCat, subskrypcja roczna / dożywotnia, AlarmKit, widżety. Aktualne?

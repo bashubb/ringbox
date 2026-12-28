@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="ja" class="no-js" data-store="soon">
+<html lang="ja" class="no-js" data-store="live">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ringbox：あなたらしい音で鳴る、iPhone用アラーム</title>
-<meta name="description" content="Ringboxは、あなたの声、お気に入りの音、曲のいちばん良い部分を、消音モードや集中モードでも鳴る本物のiPhoneアラームにします。リマインダーの録音もタイマーの設定も3タップ。近日公開。">
+<meta name="apple-itunes-app" content="app-id=6824581645">
+<title>iPhoneのアラーム音を好きな曲や自分の声に | Ringbox</title>
+<meta name="description" content="iPhoneのアラーム音を自分で作成。声を録音するか、「ファイル」から曲を読み込み、好きな部分を最大29秒まで切り出せます。消音モードや集中モードでも鳴ります。">
 <link rel="canonical" href="https://bashubb.com/ringbox/ja/">
 <!--i18n-head-->
 <link rel="alternate" hreflang="en" href="https://bashubb.com/ringbox/">
@@ -23,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ringbox">
 <meta property="og:title" content="Ringbox：アラームは、みんなと同じ音でなくていい">
-<meta property="og:description" content="声、音、曲を録音して、自分のアラームに。iPhoneで近日公開。">
+<meta property="og:description" content="声や音を録音したり、曲を読み込んだりして、iPhoneのアラームに。">
 <meta property="og:url" content="https://bashubb.com/ringbox/ja/">
 <meta property="og:image" content="https://bashubb.com/ringbox/assets/social-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,8 +38,8 @@
 <link rel="icon" href="../assets/fav/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/fav/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/landing.css?v=56">
-<link rel="stylesheet" href="../assets/ringbox.css?v=50">
+<link rel="stylesheet" href="../assets/landing.css?v=57">
+<link rel="stylesheet" href="../assets/ringbox.css?v=51">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +48,12 @@
   "url": "https://bashubb.com/ringbox/ja/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "iOS 26.1 or later",
+  "downloadUrl": "https://apps.apple.com/app/id6824581645",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
   "image": "https://bashubb.com/ringbox/assets/icon-512.png",
   "description": "あなたの声、お気に入りの音、曲の短い一部を、頼れるパーソナルアラームに変える、iPhone用アラームアプリ。",
   "publisher": {
@@ -137,7 +144,7 @@
     <a href="#faq">よくある質問</a>
   </div>
   <span class="btn sm cta when-soon" aria-disabled="true">近日公開</span>
-  <a class="btn sm cta when-live" data-store-link>ダウンロード</a>
+  <a href="https://apps.apple.com/app/id6824581645?pt=126992575&amp;ct=web_ringbox_nav&amp;mt=8" class="btn sm cta when-live" data-store-link data-app="ringbox" data-placement="nav">ダウンロード</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><span></span><span></span></button>
 </nav>
 <div class="menu" id="menu">
@@ -174,7 +181,7 @@
       <p class="lead">あなたの声、曲、好きな音で鳴るアラーム。用途を話すだけで設定できるクイックタイマーなら、自分の言葉で鳴ります。</p>
       <div class="cta-row">
         <span class="btn when-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#i-apple-logo"/></svg>App Storeで近日公開</span>
-        <a class="store-badge when-live" data-store-link><img src="../assets/app-store-badge.svg" alt="App Storeでダウンロード" width="156" height="52"></a>
+        <a href="https://apps.apple.com/app/id6824581645?pt=126992575&amp;ct=web_ringbox_hero&amp;mt=8" class="store-badge when-live" data-store-link data-app="ringbox" data-placement="hero"><img src="../assets/app-store-badge.svg" alt="App Storeでダウンロード" width="156" height="52"></a>
       </div>
       <ul class="proof" aria-label="ハイライト">
         <li><svg aria-hidden="true"><use href="#i-bell-ringing"/></svg>消音モードや集中モードでも鳴る</li>
@@ -335,7 +342,7 @@
         <ul>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>無制限のアラームとタイマー</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>カスタム音をひとつ、好きなアラームで使える</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>前回のタイマーで録音して設定</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>クイックタイマー。前回のタイマーもワンタップで</li>
         </ul>
       </article>
       <article class="plan plus reveal d1">
@@ -374,10 +381,10 @@
   <div class="wrap">
     <div class="final reveal">
       <h2 class="hero-title" id="final-title">次のアラームを、<br>起きたくなる音に。</h2>
-      <p class="lead">RingboxはまもなくiPhoneに登場します。</p>
+      <p class="lead">録音して、切り出して、鳴らすだけ。</p>
       <div class="cta-row">
         <span class="btn when-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#i-apple-logo"/></svg>App Storeで近日公開</span>
-        <a class="store-badge when-live" data-store-link><img src="../assets/app-store-badge-white.svg" alt="App Storeでダウンロード" width="156" height="52"></a>
+        <a href="https://apps.apple.com/app/id6824581645?pt=126992575&amp;ct=web_ringbox_cta&amp;mt=8" class="store-badge when-live" data-store-link data-app="ringbox" data-placement="cta"><img src="../assets/app-store-badge-white.svg" alt="App Storeでダウンロード" width="156" height="52"></a>
       </div>
     </div>
   </div>

@@ -403,7 +403,7 @@ h3 { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
 .film-intro-ui { position: absolute; left: 0; right: 0; bottom: calc(var(--s-300) + var(--ui-bottom)); display: grid; justify-items: center; gap: var(--s-100); pointer-events: none; }
 .film-intro-hint { padding: var(--s-50) var(--s-100); border-radius: 9999px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; opacity: 0; transform: translateY(4px); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
 .film-intro.pulling .film-intro-hint { opacity: 1; transform: none; }
-.film-intro-skip { position: absolute; z-index: 2; top: calc(var(--nav-h) + var(--s-100)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); min-height: 44px; padding: var(--s-75) var(--s-200); border: 0; border-radius: 9999px; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; transition: opacity 300ms var(--ease), transform 120ms var(--ease); }
+.film-intro-skip { position: absolute; z-index: 2; top: calc(var(--nav-h) + var(--s-100)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); min-height: 44px; padding: var(--s-75) var(--s-200); border: 0; border-radius: 9999px; background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; transition: opacity 300ms var(--ease), transform 120ms var(--ease); }
 .film-intro-skip:active { transform: scale(0.96); }
 .film-intro.done .film-intro-skip, .film-intro.done .film-intro-ui { opacity: 0; pointer-events: none; }
 

@@ -199,7 +199,7 @@ def main():
         for d, code, _ in ALL:
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{page_url(dd, sub)}"/>' for dd, c, _ in ALL)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{page_url("", sub)}"/>'
-            rows.append(f"  <url><loc>{page_url(d, sub)}</loc><lastmod>2026-12-24</lastmod>{alts}</url>")
+            rows.append(f"  <url><loc>{page_url(d, sub)}</loc><lastmod>{"2026-12-24" if sub == "privacy/" else "2026-12-28"}</lastmod>{alts}</url>")
     rows.append("</urlset>")
     if not check:
         open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
