@@ -1,4 +1,4 @@
-// node render-web.js OUT.mp4 W H  (LANG_CODE=pl) — web version: keeps the "coming soon" pill, no end fade
+// node render-web.js OUT.mp4 W H  (LANG_CODE=pl) — web version: ends on the App Store badge, no end fade
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const [out, w, h, crf = "20"] = process.argv.slice(2);

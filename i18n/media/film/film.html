@@ -396,7 +396,7 @@ scene({
         <img class="ico" src="icon-512.png" style="width:${px(190)};height:${px(190)};border-radius:${px(44)};margin:0 auto ${px(36)}">
         <div class="nm" style="font-weight:700;letter-spacing:-0.05em;font-size:${px(170)};line-height:1">${words(["Ringbox"])}</div>
         <div class="tag" style="margin-top:${px(22)};font-weight:600;font-size:${px(40)};color:#5e5c57">${S.tag}</div>
-        <div class="cta pill" style="margin-top:${px(46)};background:#151515;color:#fff;font-size:${px(36)};padding:${px(24)} ${px(44)}">${SOON[LANG]}</div>
+        <img class="cta" src="app-store-badge.svg" style="display:block;margin:${px(46)} auto 0;height:${px(118)};width:auto">
       </div>
     </div>`,
   render(r, lt) {
@@ -484,7 +484,7 @@ window.render = (T) => {
 };
 window.ready = document.fonts.ready.then(() => new Promise((res) => {
   const img = new Image(); img.onload = img.onerror = res; img.src = "icon-512.png";
-})).then(() => { measure(); buildMosaic(); window.render(0); return REAL; });
+})).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {})))).then(() => { measure(); buildMosaic(); window.render(0); return REAL; });
 </script>
 </body>
 </html>
