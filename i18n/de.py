@@ -61,7 +61,7 @@ T = {
 60: "Kein weiteres Piepen.",
 61: "Wach auf mit deiner eigenen Stimme, deinem Lieblingssong oder deinem Hund.",
 62: "Aufnehmen oder importieren.",
-63: "Sag etwas, das du wirklich gern hörst, oder hol einen Sound oder Song aus Dateien. Bis zu 1:30 Material.",
+63: "Nimm bis zu 1:30 von etwas auf, das du wirklich gern hörst, oder hol einen Sound oder einen ganzen Song aus Dateien.",
 64: "Behalte den besten Teil.",
 65: "Zieh die Ränder um den Moment, auf den es ankommt. Bis zu 29 Sekunden, auf Wunsch mit Ein- und Ausblenden und mehr Lautstärke.",
 66: "Hör, wie er wirklich klingelt.",
@@ -97,7 +97,7 @@ T = {
 96: "Klingelt mein Wecker im Stummmodus oder im Fokus?",
 97: "Ja. Ringbox plant echte System-Wecker mit Apples AlarmKit, die auf dem Sperrbildschirm sowie im Stummmodus und im Fokus klingeln, wie die eingebaute Uhr-App.",
 98: "Wie lang darf ein Sound sein?",
-99: "Du kannst bis zu 1:30 aufnehmen oder importieren und davon bis zu 29 Sekunden als Weckton behalten, mehr erlaubt iOS für einen Wecker nicht.",
+99: "Nimm bis zu 1:30 auf oder importiere einen Sound oder einen ganzen Song. Davon behältst du bis zu 29 Sekunden als Weckton, mehr erlaubt iOS für einen Wecker nicht.",
 100: "Kann ich einen Song verwenden?",
 101: "Ja. Importiere eine Audiodatei aus Dateien und behalte den besten Teil. Geschützte Songs von Streamingdiensten lassen sich nicht importieren.",
 102: "Kann ich einen Wecker testen?",
@@ -171,7 +171,7 @@ T = {
 177: "Aufnahme und Sounds",
 178: "Wie mache ich aus einem Sound einen Wecker?",
 179: "Öffne den Tab „Töne“, tippe auf „Ton aufnehmen“ oder „Aus „Dateien“ importieren“, behalte den gewünschten Teil und sichere ihn. Ringbox bietet dir an, sofort einen Wecker damit zu erstellen. Du kannst auch direkt in der Soundauswahl beim Bearbeiten eines Weckers aufnehmen oder importieren.",
-180: "Du kannst bis zu 1:30 Material aufnehmen oder importieren und davon bis zu 29 Sekunden als Weckton behalten – mehr erlaubt iOS für einen Wecker nicht. Ein- und Ausblenden und mehr Lautstärke findest du unter „Spezialeffekte“.",
+180: "Nimm bis zu 1:30 auf oder importiere einen Sound oder einen ganzen Song. Davon behältst du bis zu 29 Sekunden als Weckton – mehr erlaubt iOS für einen Wecker nicht. Ein- und Ausblenden und mehr Lautstärke findest du unter „Spezialeffekte“.",
 181: "Ja – importiere eine Audiodatei aus Dateien und behalte den besten Teil. Geschützte Songs von Streamingdiensten lassen sich nicht importieren.",
 182: "Was passiert, wenn ich einen Sound lösche, den ein Wecker nutzt?",
 183: "Ja. Ringbox plant echte System-Wecker mit Apples AlarmKit, die auf dem Sperrbildschirm sowie im Stummmodus und im Fokus klingeln, wie die eingebaute Uhr-App. Achte darauf, dass Wecker für Ringbox in den Einstellungen erlaubt sind.",
@@ -197,6 +197,7 @@ T = {
 203: "Schreib an",
 204: "– nenne uns dein iPhone-Modell und deine iOS-Version. Wir antworten meist innerhalb weniger Tage.",
 205: "Eine iPhone-Wecker-App, die deine Stimme, ein Lieblingsgeräusch oder einen kurzen Teil eines Songs in einen verlässlichen persönlichen Wecker verwandelt.",
+206: "Wecker-Anleitungen (Englisch)",
 }
 
 # Nazwy alarmów w bębnie na stronie głównej (kolejność jak w skrypcie; pierwszy to T[79])

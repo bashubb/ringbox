@@ -61,7 +61,7 @@ T = {
 60: "Fini les bips.",
 61: "Réveillez-vous avec votre propre voix, votre chanson préférée ou votre chien.",
 62: "Enregistrez ou importez.",
-63: "Dites quelque chose que vous aimeriez vraiment entendre, ou importez un son ou une chanson depuis Fichiers. Jusqu’à 1:30 de matière.",
+63: "Enregistrez jusqu’à 1:30 de ce que vous aimeriez vraiment entendre, ou importez un son ou une chanson entière depuis Fichiers.",
 64: "Gardez le meilleur passage.",
 65: "Faites glisser les bords autour du moment qui compte. Jusqu’à 29 secondes, avec des fondus et un gain de volume si vous le souhaitez.",
 66: "Écoutez-la sonner pour de vrai.",
@@ -97,7 +97,7 @@ T = {
 96: "Mon alarme sonnera-t-elle en mode silencieux ou en Concentration ?",
 97: "Oui. Ringbox programme de vraies alarmes système avec AlarmKit d’Apple, qui sonnent sur l’écran verrouillé et en mode silencieux et en Concentration, comme l’app Horloge.",
 98: "Quelle peut être la durée d’un son ?",
-99: "Vous pouvez enregistrer ou importer jusqu’à 1:30 et en garder jusqu’à 29 secondes comme son d’alarme, le maximum qu’iOS autorise pour une alarme.",
+99: "Enregistrez jusqu’à 1:30, ou importez un son ou une chanson entière. Vous en gardez jusqu’à 29 secondes comme son d’alarme, le maximum qu’iOS autorise pour une alarme.",
 100: "Puis-je utiliser une chanson ?",
 101: "Oui. Importez un fichier audio présent dans Fichiers et gardez le meilleur passage. Les chansons protégées des services de streaming ne peuvent pas être importées.",
 102: "Puis-je tester une alarme ?",
@@ -171,7 +171,7 @@ T = {
 177: "Enregistrement et sons",
 178: "Comment transformer un son en alarme ?",
 179: "Ouvrez l’onglet Sons, touchez Enregistrer un son ou Importer depuis Fichiers, gardez la partie voulue et enregistrez. Ringbox vous propose de créer tout de suite une alarme avec. Vous pouvez aussi enregistrer ou importer directement depuis le sélecteur de son en modifiant une alarme.",
-180: "Vous pouvez enregistrer ou importer jusqu’à 1:30 de matière et en garder jusqu’à 29 secondes comme son d’alarme, le maximum qu’iOS autorise pour une alarme. Les fondus et le gain de volume se trouvent sous Effets spéciaux.",
+180: "Enregistrez jusqu’à 1:30, ou importez un son ou une chanson entière. Vous en gardez jusqu’à 29 secondes comme son d’alarme, le maximum qu’iOS autorise pour une alarme. Les fondus et le gain de volume se trouvent sous Effets spéciaux.",
 181: "Oui : importez un fichier audio présent dans Fichiers et gardez le meilleur passage. Les chansons protégées des services de streaming ne peuvent pas être importées.",
 182: "Que se passe-t-il si je supprime un son utilisé par une alarme ?",
 183: "Oui. Ringbox programme de vraies alarmes système avec AlarmKit d’Apple, qui sonnent sur l’écran verrouillé et en mode silencieux et en Concentration, comme l’app Horloge. Vérifiez que les alarmes sont autorisées pour Ringbox dans Réglages.",
@@ -197,6 +197,7 @@ T = {
 203: "Écrivez à",
 204: "en indiquant le modèle de votre iPhone et votre version d’iOS. Nous répondons généralement sous quelques jours.",
 205: "Une app d’alarmes pour iPhone qui transforme votre voix, un son préféré ou un court passage d’une chanson en alarme personnelle fiable.",
+206: "Guides sur les alarmes (en anglais)",
 }
 
 # Nazwy alarmów w bębnie na stronie głównej (kolejność jak w skrypcie; pierwszy to T[79])

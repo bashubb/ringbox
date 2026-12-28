@@ -61,7 +61,7 @@ T = {
 60: "Koniec z nudnym piskiem.",
 61: "Obudź się własnym głosem, ulubioną piosenką albo psem.",
 62: "Nagraj albo zaimportuj.",
-63: "Powiedz coś, co naprawdę chcesz usłyszeć, albo wczytaj dźwięk lub piosenkę z Plików. Do 1:30 materiału.",
+63: "Nagraj do 1:30 czegoś, co naprawdę chcesz usłyszeć, albo wczytaj dźwięk lub całą piosenkę z Plików.",
 64: "Zostaw najlepszy fragment.",
 65: "Przeciągnij krawędzie wokół ważnej chwili. Do 29 sekund, z wyciszaniem i podbiciem głośności, jeśli chcesz.",
 66: "Usłysz, jak dzwoni naprawdę.",
@@ -97,7 +97,7 @@ T = {
 96: "Czy mój budzik zadzwoni w trybie cichym lub w Skupieniu?",
 97: "Tak. Ringbox ustawia prawdziwe budziki systemowe przez AlarmKit od Apple, które dzwonią na ekranie blokady oraz w trybie cichym i w Skupieniu, jak wbudowana aplikacja Zegar.",
 98: "Jak długi może być dźwięk?",
-99: "Możesz nagrać lub zaimportować do 1:30 i zostawić do 29 sekund jako dźwięk budzika, najwięcej, na ile pozwala iOS.",
+99: "Nagraj do 1:30 albo zaimportuj dźwięk lub całą piosenkę. Zostawiasz z tego do 29 sekund jako dźwięk budzika, najwięcej, na ile pozwala iOS.",
 100: "Czy mogę użyć piosenki?",
 101: "Tak. Zaimportuj plik audio z aplikacji Pliki i zostaw najlepszy fragment. Chronionych piosenek z serwisów streamingowych nie da się zaimportować.",
 102: "Czy mogę przetestować budzik?",
@@ -171,7 +171,7 @@ T = {
 177: "Nagrywanie i dźwięki",
 178: "Jak zamienić dźwięk w budzik?",
 179: "Otwórz kartę Dźwięki, dotknij Nagraj dźwięk albo Importuj z Plików, zostaw fragment, który chcesz, i zapisz. Ringbox od razu proponuje utworzenie z nim budzika. Możesz też nagrywać lub importować prosto z wyboru dźwięku podczas edycji budzika.",
-180: "Możesz nagrać lub zaimportować do 1:30 materiału i zostawić do 29 sekund jako dźwięk budzika, najwięcej, na ile pozwala iOS. Wyciszanie i podbicie głośności są w Efektach specjalnych.",
+180: "Nagraj do 1:30 albo zaimportuj dźwięk lub całą piosenkę. Zostawiasz z tego do 29 sekund jako dźwięk budzika, najwięcej, na ile pozwala iOS. Wyciszanie i podbicie głośności są w Efektach specjalnych.",
 181: "Tak: zaimportuj plik audio z aplikacji Pliki i zostaw najlepszy fragment. Chronionych piosenek z serwisów streamingowych nie da się zaimportować.",
 182: "Co się stanie, jeśli usunę dźwięk używany przez budzik?",
 183: "Tak. Ringbox ustawia prawdziwe budziki systemowe przez AlarmKit od Apple, które dzwonią na ekranie blokady oraz w trybie cichym i w Skupieniu, jak wbudowana aplikacja Zegar. Upewnij się, że budziki są dozwolone dla Ringboxa w Ustawieniach.",
@@ -197,6 +197,7 @@ T = {
 203: "Napisz na",
 204: "i podaj model iPhone’a oraz wersję iOS. Zwykle odpowiadamy w ciągu kilku dni.",
 205: "Aplikacja z budzikami na iPhone’a, która zamienia Twój głos, ulubiony dźwięk albo krótki fragment piosenki w niezawodny osobisty budzik.",
+206: "Poradniki o budziku (po angielsku)",
 }
 
 # Nazwy alarmów w bębnie na stronie głównej (kolejność jak w skrypcie; pierwszy to T[79])

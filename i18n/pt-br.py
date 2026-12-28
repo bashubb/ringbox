@@ -61,7 +61,7 @@ T = {
 60: "Chega de bipes.",
 61: "Acorde com a sua própria voz, a sua música favorita ou o seu cachorro.",
 62: "Grave ou importe.",
-63: "Diga algo que você realmente gostaria de ouvir, ou traga um som ou uma música do app Arquivos. Até 1:30 de material.",
+63: "Grave até 1:30 de algo que você realmente gostaria de ouvir, ou traga um som ou uma música inteira do app Arquivos.",
 64: "Fique com o melhor trecho.",
 65: "Arraste as bordas em volta do momento que importa. Até 29 segundos, com fade e aumento de volume se quiser.",
 66: "Ouça tocando de verdade.",
@@ -97,7 +97,7 @@ T = {
 96: "Meu alarme vai tocar no modo silencioso ou no Foco?",
 97: "Sim. O Ringbox agenda alarmes reais do sistema com o AlarmKit da Apple, que tocam na tela bloqueada e no modo silencioso e no Foco, como o app Relógio.",
 98: "Qual a duração máxima de um som?",
-99: "Você pode gravar ou importar até 1:30 e manter até 29 segundos como som do alarme, o máximo que o iOS permite para um alarme.",
+99: "Grave até 1:30 ou importe um som ou uma música inteira. Você mantém até 29 segundos como som do alarme, o máximo que o iOS permite para um alarme.",
 100: "Posso usar uma música?",
 101: "Sim. Importe um arquivo de áudio que você tenha no app Arquivos e fique com o melhor trecho. Músicas protegidas de serviços de streaming não podem ser importadas.",
 102: "Posso testar um alarme?",
@@ -171,7 +171,7 @@ T = {
 177: "Gravação e sons",
 178: "Como transformo um som em alarme?",
 179: "Abra a aba Sons, toque em Gravar um som ou Importar de Arquivos, fique com a parte que quiser e salve. O Ringbox oferece criar um alarme com ele na hora. Você também pode gravar ou importar direto do seletor de som ao editar um alarme.",
-180: "Você pode gravar ou importar até 1:30 de material e manter até 29 segundos como som do alarme, o máximo que o iOS permite para um alarme. Fades e aumento de volume ficam em Efeitos especiais.",
+180: "Grave até 1:30 ou importe um som ou uma música inteira. Você mantém até 29 segundos como som do alarme, o máximo que o iOS permite para um alarme. Fades e aumento de volume ficam em Efeitos especiais.",
 181: "Sim: importe um arquivo de áudio que você tenha no app Arquivos e fique com o melhor trecho. Músicas protegidas de serviços de streaming não podem ser importadas.",
 182: "O que acontece se eu apagar um som que um alarme usa?",
 183: "Sim. O Ringbox agenda alarmes reais do sistema com o AlarmKit da Apple, que tocam na tela bloqueada e no modo silencioso e no Foco, como o app Relógio. Confira se os alarmes estão permitidos para o Ringbox em Ajustes.",
@@ -197,6 +197,7 @@ T = {
 203: "Escreva para",
 204: "e conte o modelo do seu iPhone e a versão do iOS. Costumamos responder em alguns dias.",
 205: "Um app de alarmes para iPhone que transforma a sua voz, um som favorito ou um trecho curto de uma música em um alarme pessoal confiável.",
+206: "Guias de alarme (em inglês)",
 }
 
 # Nazwy alarmów w bębnie na stronie głównej (kolejność jak w skrypcie; pierwszy to T[79])

@@ -62,7 +62,7 @@
  "Not another beep.",
  "Wake up to your own voice, your favorite song or your dog.",
  "Record or import.",
- "Say something you’d actually like to hear, or bring in a sound or song from Files. Up to 1:30 of material.",
+ "Record up to 1:30 of something you’d actually like to hear, or bring in a sound or a whole song from Files.",
  "Keep the best part.",
  "Drag the edges around the moment that matters. Up to 29 seconds, with fades and a volume boost if you want them.",
  "Hear it ring for real.",
@@ -98,7 +98,7 @@
  "Will my alarm ring in Silent Mode or Focus?",
  "Yes. Ringbox schedules real system alarms with Apple’s AlarmKit, which ring on the Lock Screen and through Silent Mode and Focus, like the built in Clock app.",
  "How long can a sound be?",
- "You can record or import up to 1:30 and keep up to 29 seconds of it as the alarm sound, the most iOS allows for an alarm.",
+ "Record up to 1:30, or import a sound or a whole song. You keep up to 29 seconds of it as the alarm sound, the most iOS allows for an alarm.",
  "Can I use a song?",
  "Yes. Import an audio file you have in Files and keep the best part. Protected songs from streaming services can’t be imported.",
  "Can I test an alarm?",
@@ -179,7 +179,7 @@
  "Recording and sounds",
  "How do I make a sound into an alarm?",
  "Open the Sounds tab and tap Record a sound or Import from Files, keep the part you want and save. Ringbox offers to create an alarm with it right away. You can also record or import straight from the sound picker while editing an alarm.",
- "You can record or import up to 1:30 of material and keep up to 29 seconds of it as the alarm sound — the most iOS allows for an alarm. Fades and a volume boost are under Special effects.",
+ "Record up to 1:30, or import a sound or a whole song. You keep up to 29 seconds of it as the alarm sound — the most iOS allows for an alarm. Fades and a volume boost are under Special effects.",
  "Yes — import an audio file you have in Files and keep the best part. Songs from streaming services that are protected can’t be imported.",
  "What happens if I delete a sound that an alarm uses?",
  "Yes. Ringbox schedules real system alarms with Apple’s AlarmKit, which ring on the Lock Screen and through Silent Mode and Focus, like the built-in Clock app. Make sure alarms are allowed for Ringbox in Settings.",
@@ -204,5 +204,6 @@
  "Still stuck?",
  "Email",
  "— tell us your iPhone model and iOS version. We usually answer within a couple of days.",
- "An iPhone alarm app that turns your voice, a favorite sound or a short piece of a song into a dependable personal alarm."
+ "An iPhone alarm app that turns your voice, a favorite sound or a short piece of a song into a dependable personal alarm.",
+ "Alarm guides"
 ]

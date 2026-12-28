@@ -61,7 +61,7 @@ T = {
 60: "No más pitidos.",
 61: "Despiértate con tu propia voz, tu canción favorita o tu perro.",
 62: "Graba o importa.",
-63: "Di algo que de verdad te guste oír, o trae un sonido o una canción desde Archivos. Hasta 1:30 de material.",
+63: "Graba hasta 1:30 de algo que de verdad te guste oír, o trae un sonido o una canción entera desde Archivos.",
 64: "Quédate con lo mejor.",
 65: "Arrastra los bordes alrededor del momento que importa. Hasta 29 segundos, con fundidos y un aumento de volumen si quieres.",
 66: "Escúchala sonar de verdad.",
@@ -97,7 +97,7 @@ T = {
 96: "¿Sonará mi alarma en modo silencio o Concentración?",
 97: "Sí. Ringbox programa alarmas reales del sistema con AlarmKit de Apple, que suenan en la pantalla bloqueada y en modo silencio y Concentración, como la app Reloj.",
 98: "¿Cuánto puede durar un sonido?",
-99: "Puedes grabar o importar hasta 1:30 y quedarte con hasta 29 segundos como sonido de la alarma, lo máximo que iOS permite para una alarma.",
+99: "Graba hasta 1:30 o importa un sonido o una canción entera. Te quedas con hasta 29 segundos como sonido de la alarma, lo máximo que iOS permite para una alarma.",
 100: "¿Puedo usar una canción?",
 101: "Sí. Importa un archivo de audio que tengas en Archivos y quédate con lo mejor. Las canciones protegidas de servicios de streaming no se pueden importar.",
 102: "¿Puedo probar una alarma?",
@@ -171,7 +171,7 @@ T = {
 177: "Grabación y sonidos",
 178: "¿Cómo convierto un sonido en una alarma?",
 179: "Abre la pestaña Sonidos, toca Grabar un sonido o Importar desde Archivos, quédate con la parte que quieres y guárdalo. Ringbox te ofrece crear una alarma con él al momento. También puedes grabar o importar directamente desde el selector de sonido al editar una alarma.",
-180: "Puedes grabar o importar hasta 1:30 de material y quedarte con hasta 29 segundos como sonido de la alarma, lo máximo que iOS permite para una alarma. Los fundidos y el aumento de volumen están en Efectos especiales.",
+180: "Graba hasta 1:30 o importa un sonido o una canción entera. Te quedas con hasta 29 segundos como sonido de la alarma, lo máximo que iOS permite para una alarma. Los fundidos y el aumento de volumen están en Efectos especiales.",
 181: "Sí: importa un archivo de audio que tengas en Archivos y quédate con lo mejor. Las canciones protegidas de servicios de streaming no se pueden importar.",
 182: "¿Qué pasa si borro un sonido que usa una alarma?",
 183: "Sí. Ringbox programa alarmas reales del sistema con AlarmKit de Apple, que suenan en la pantalla bloqueada y en modo silencio y Concentración, como la app Reloj. Comprueba que las alarmas estén permitidas para Ringbox en Ajustes.",
@@ -197,6 +197,7 @@ T = {
 203: "Escribe a",
 204: "y dinos el modelo de tu iPhone y la versión de iOS. Solemos responder en un par de días.",
 205: "Una app de alarmas para iPhone que convierte tu voz, un sonido favorito o un fragmento de una canción en una alarma personal fiable.",
+206: "Guías de alarmas (en inglés)",
 }
 
 # Nazwy alarmów w bębnie na stronie głównej (kolejność jak w skrypcie; pierwszy to T[79])

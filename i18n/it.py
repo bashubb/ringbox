@@ -61,7 +61,7 @@ T = {
 60: "Basta con i soliti bip.",
 61: "Svegliati con la tua voce, la tua canzone preferita o il tuo cane.",
 62: "Registra o importa.",
-63: "Di’ qualcosa che ti piacerebbe davvero sentire, oppure porta un suono o una canzone da File. Fino a 1:30 di materiale.",
+63: "Registra fino a 1:30 di qualcosa che ti piacerebbe davvero sentire, oppure porta un suono o una canzone intera da File.",
 64: "Tieni la parte migliore.",
 65: "Trascina i bordi attorno al momento che conta. Fino a 29 secondi, con dissolvenze e un aumento di volume se vuoi.",
 66: "Ascoltala suonare davvero.",
@@ -97,7 +97,7 @@ T = {
 96: "La mia sveglia suonerà in modalità silenziosa o Full immersion?",
 97: "Sì. Ringbox programma vere sveglie di sistema con AlarmKit di Apple, che suonano sulla schermata di blocco e in modalità silenziosa e Full immersion, come l’app Orologio.",
 98: "Quanto può durare un suono?",
-99: "Puoi registrare o importare fino a 1:30 e tenerne fino a 29 secondi come suono della sveglia, il massimo che iOS consente per una sveglia.",
+99: "Registra fino a 1:30, oppure importa un suono o una canzone intera. Ne tieni fino a 29 secondi come suono della sveglia, il massimo che iOS consente per una sveglia.",
 100: "Posso usare una canzone?",
 101: "Sì. Importa un file audio che hai in File e tieni la parte migliore. Le canzoni protette dei servizi di streaming non si possono importare.",
 102: "Posso provare una sveglia?",
@@ -171,7 +171,7 @@ T = {
 177: "Registrazione e suoni",
 178: "Come trasformo un suono in una sveglia?",
 179: "Apri la scheda Suoni, tocca Registra un suono o Importa da File, tieni la parte che vuoi e salva. Ringbox ti propone di creare subito una sveglia con quel suono. Puoi anche registrare o importare direttamente dal selettore dei suoni mentre modifichi una sveglia.",
-180: "Puoi registrare o importare fino a 1:30 di materiale e tenerne fino a 29 secondi come suono della sveglia, il massimo che iOS consente per una sveglia. Dissolvenze e aumento di volume si trovano in Effetti speciali.",
+180: "Registra fino a 1:30, oppure importa un suono o una canzone intera. Ne tieni fino a 29 secondi come suono della sveglia, il massimo che iOS consente per una sveglia. Dissolvenze e aumento di volume si trovano in Effetti speciali.",
 181: "Sì: importa un file audio che hai in File e tieni la parte migliore. Le canzoni protette dei servizi di streaming non si possono importare.",
 182: "Cosa succede se elimino un suono usato da una sveglia?",
 183: "Sì. Ringbox programma vere sveglie di sistema con AlarmKit di Apple, che suonano sulla schermata di blocco e in modalità silenziosa e Full immersion, come l’app Orologio. Assicurati che le sveglie siano consentite per Ringbox in Impostazioni.",
@@ -197,6 +197,7 @@ T = {
 203: "Scrivi a",
 204: "e indicaci il modello del tuo iPhone e la versione di iOS. Di solito rispondiamo entro un paio di giorni.",
 205: "Un’app di sveglie per iPhone che trasforma la tua voce, un suono preferito o un breve pezzo di una canzone in una sveglia personale affidabile.",
+206: "Guide sulle sveglie (in inglese)",
 }
 
 # Nazwy alarmów w bębnie na stronie głównej (kolejność jak w skrypcie; pierwszy to T[79])
